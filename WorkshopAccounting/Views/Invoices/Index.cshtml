@@ -1,0 +1,56 @@
+@model IEnumerable<WorkshopAccounting.Models.Invoice>
+@{
+    ViewData["Title"] = "Invoices (Money In)";
+}
+
+<h1>Invoices (Money In)</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Create Invoice from Challan</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>No invoices found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Invoice Number</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Total Amount</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var invoice in Model)
+            {
+                <tr>
+                    <td>@invoice.InvoiceNumber</td>
+                    <td>@invoice.InvoiceDate.ToString("yyyy-MM-dd")</td>
+                    <td>@invoice.CustomerName</td>
+                    <td>@invoice.TotalAmount.ToString("N2") BDT</td>
+                    <td>@invoice.PaidAmount.ToString("N2") BDT</td>
+                    <td>@invoice.Balance.ToString("N2") BDT</td>
+                    <td>
+                        <span class="badge bg-@(invoice.Status == WorkshopAccounting.Models.InvoiceStatus.Paid ? "success" : invoice.Status == WorkshopAccounting.Models.InvoiceStatus.PartiallyPaid ? "warning" : invoice.Status == WorkshopAccounting.Models.InvoiceStatus.Cancelled ? "danger" : "secondary")">@invoice.Status</span>
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@invoice.Id" class="btn btn-sm btn-info">Details</a>
+                        @if (invoice.CanEdit)
+                        {
+                            <a asp-action="Edit" asp-route-id="@invoice.Id" class="btn btn-sm btn-warning">Edit</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

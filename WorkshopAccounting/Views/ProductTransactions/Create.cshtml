@@ -1,0 +1,66 @@
+@model WorkshopAccounting.Models.ProductTransaction
+@{
+    ViewData["Title"] = "Record Product Transaction";
+    var transactionType = ViewBag.TransactionType ?? Model.Type;
+}
+
+<h1>Record @transactionType Transaction</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Type" />
+
+    <div class="mb-3">
+        <label asp-for="ProductId" class="form-label">Product</label>
+        <select asp-for="ProductId" asp-items="ViewBag.ProductId" class="form-select">
+            <option value="">-- Select Product --</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Date" class="form-label"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Quantity" class="form-label"></label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+
+    @if (transactionType == WorkshopAccounting.Models.ProductTransactionType.Buy)
+    {
+        <div class="mb-3">
+            <label asp-for="BuyPrice" class="form-label"></label>
+            <input asp-for="BuyPrice" class="form-control" />
+            <span asp-validation-for="BuyPrice" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="RepairPrice" class="form-label"></label>
+            <input asp-for="RepairPrice" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="OtherCost" class="form-label"></label>
+            <input asp-for="OtherCost" class="form-control" />
+        </div>
+    }
+    else if (transactionType == WorkshopAccounting.Models.ProductTransactionType.Sell)
+    {
+        <div class="mb-3">
+            <label asp-for="SellPrice" class="form-label"></label>
+            <input asp-for="SellPrice" class="form-control" />
+            <span asp-validation-for="SellPrice" class="text-danger"></span>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary">Record Transaction</button>
+    <a href="javascript:history.back()" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

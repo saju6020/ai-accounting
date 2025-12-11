@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WorkshopAccounting</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h4>WorkshopAccounting</h4>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a asp-controller="Dashboard" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
+                        <i class="bi bi-house-door"></i> Dashboard
+                    </a>
+                </li>
+                @if (User.IsInRole("Admin") || User.IsInRole("CompanyManager"))
+                {
+                    <li>
+                        <a asp-controller="Products" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")">
+                            <i class="bi bi-box-seam"></i> Products
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Purchases" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Purchases" ? "active" : "")">
+                            <i class="bi bi-cart-plus"></i> Purchases
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Challans" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Challans" ? "active" : "")">
+                            <i class="bi bi-truck"></i> Challans
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Invoices" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Invoices" ? "active" : "")">
+                            <i class="bi bi-receipt"></i> Invoices
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Bills" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Bills" ? "active" : "")">
+                            <i class="bi bi-file-earmark-text"></i> Bills
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Expenses" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Expenses" ? "active" : "")">
+                            <i class="bi bi-cash-stack"></i> Expenses
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="ExpenseCategories" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "ExpenseCategories" ? "active" : "")">
+                            <i class="bi bi-tags"></i> Expense Categories
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Inventory" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Inventory" ? "active" : "")">
+                            <i class="bi bi-box-arrow-in-down"></i> Inventory
+                        </a>
+                    </li>
+                }
+                @if (User.IsInRole("Admin") || User.IsInRole("Accountant"))
+                {
+                    <li>
+                        <a asp-controller="Journal" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Journal" ? "active" : "")">
+                            <i class="bi bi-journal-text"></i> Journal
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Accounts" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Accounts" ? "active" : "")">
+                            <i class="bi bi-list-check"></i> Chart of Accounts
+                        </a>
+                    </li>
+                }
+                @if (User.IsInRole("Admin"))
+                {
+                    <li>
+                        <a asp-controller="Account" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Account" ? "active" : "")">
+                            <i class="bi bi-people"></i> Users
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Role" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Role" ? "active" : "")">
+                            <i class="bi bi-shield-check"></i> Roles
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content" class="content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <span class="breadcrumb">Home > @ViewData["Title"]</span>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <i class="bi bi-bell"></i>
+                        <div class="dropdown">
+                            <button class="btn btn-link text-decoration-none text-dark dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i>
+                                <span>@User.Identity?.Name</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                                <li><span class="dropdown-item-text"><small>@string.Join(", ", ((System.Security.Claims.ClaimsIdentity)User.Identity).Claims.Where(c => c.Type == System.Security.Claims.ClaimTypes.Role).Select(c => c.Value))</small></span></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="bi bi-box-arrow-right"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                        <span class="date">@DateTime.Now.ToString("dd-MM-yyyy")</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

@@ -1,0 +1,175 @@
+@model WorkshopAccounting.Models.Challan
+@{
+    ViewData["Title"] = "Create Challan";
+}
+
+<h1>Create Challan</h1>
+
+<form asp-action="Create" method="post" id="challanForm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="ChallanNumber" class="form-label"></label>
+                <input asp-for="ChallanNumber" class="form-control" readonly />
+                <span asp-validation-for="ChallanNumber" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="ChallanDate" class="form-label"></label>
+                <input asp-for="ChallanDate" type="date" class="form-control" />
+                <span asp-validation-for="ChallanDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerAddress" class="form-label"></label>
+        <textarea asp-for="CustomerAddress" class="form-control"></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="CustomerPhone" class="form-label"></label>
+                <input asp-for="CustomerPhone" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="CustomerEmail" class="form-label"></label>
+                <input asp-for="CustomerEmail" class="form-control" />
+            </div>
+        </div>
+    </div>
+
+    <h3>Items</h3>
+    <div id="itemsContainer">
+        <div class="item-row mb-3 border p-3">
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="form-label">Product <span class="text-danger">*</span></label>
+                    <select name="items[0].ProductId" class="form-select product-select" data-index="0" required>
+                        <option value="">-- Select Product --</option>
+                        @foreach (var product in (SelectList)ViewBag.Products)
+                        {
+                            <option value="@product.Value" data-name="@product.Text">@product.Text</option>
+                        }
+                    </select>
+                    <input type="hidden" name="items[0].ProductName" class="product-name-hidden" value="">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Quantity <span class="text-danger">*</span></label>
+                    <input type="number" name="items[0].Quantity" class="form-control" value="1" min="1" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Description</label>
+                    <input type="text" name="items[0].Description" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Serial Number</label>
+                    <input type="text" name="items[0].SerialNumber" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary mb-3" onclick="addItem()">Add Item</button>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Challan</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        let itemIndex = 1;
+        function addItem() {
+            const container = document.getElementById('itemsContainer');
+            const template = container.firstElementChild;
+            const newRow = template.cloneNode(true);
+
+            newRow.querySelectorAll('input, select').forEach(el => {
+                const name = el.getAttribute('name');
+                if (name) {
+                    el.setAttribute('name', name.replace('[0]', '[' + itemIndex + ']'));
+                }
+                if (el.classList.contains('product-select')) {
+                    el.setAttribute('data-index', itemIndex.toString());
+                    el.value = '';
+                } else if (el.classList.contains('product-name-hidden')) {
+                    el.value = '';
+                } else if (el.type === 'number') {
+                    el.value = el.min || '1';
+                } else {
+                    el.value = '';
+                }
+            });
+
+            container.appendChild(newRow);
+            itemIndex++;
+        }
+
+        // keep hidden ProductName in sync with selection
+        document.addEventListener('change', function (e) {
+            if (e.target.classList.contains('product-select')) {
+                const select = e.target;
+                const idx = select.getAttribute('data-index');
+                const selected = select.options[select.selectedIndex];
+                const name = selected ? selected.getAttribute('data-name') || '' : '';
+                const row = select.closest('.item-row');
+                if (row) {
+                    const hidden = row.querySelector('.product-name-hidden');
+                    if (hidden) {
+                        hidden.value = name;
+                        hidden.setAttribute('name', `items[${idx}].ProductName`);
+                    }
+                }
+            }
+        });
+
+        // Validate form before submit
+        document.getElementById('challanForm').addEventListener('submit', function(e) {
+            const productSelects = document.querySelectorAll('.product-select');
+            let hasValidItem = false;
+            
+            productSelects.forEach(select => {
+                if (select.value && parseInt(select.value) > 0) {
+                    hasValidItem = true;
+                }
+            });
+            
+            if (!hasValidItem) {
+                e.preventDefault();
+                alert('Please select at least one product for the challan.');
+                return false;
+            }
+
+            // ensure hidden names are set
+            productSelects.forEach(select => {
+                const idx = select.getAttribute('data-index');
+                const row = select.closest('.item-row');
+                const hidden = row ? row.querySelector('.product-name-hidden') : null;
+                if (hidden) {
+                    const selected = select.options[select.selectedIndex];
+                    hidden.value = selected ? selected.getAttribute('data-name') || '' : '';
+                    hidden.setAttribute('name', `items[${idx}].ProductName`);
+                }
+            });
+        });
+    </script>
+}
+

@@ -1,0 +1,94 @@
+@model WorkshopAccounting.Models.Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h1>Product Details</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Name:</dt>
+            <dd class="col-sm-8">@Model.Name</dd>
+
+            <dt class="col-sm-4">Category:</dt>
+            <dd class="col-sm-8">@Model.Category?.Name</dd>
+
+            <dt class="col-sm-4">Details:</dt>
+            <dd class="col-sm-8">@Model.Details</dd>
+
+            <dt class="col-sm-4">Serial Number:</dt>
+            <dd class="col-sm-8">@Model.SerialNumber</dd>
+
+            <dt class="col-sm-4">Stock Quantity:</dt>
+            <dd class="col-sm-8">@Model.StockQuantity</dd>
+
+            <dt class="col-sm-4">Buy Price:</dt>
+            <dd class="col-sm-8">@Model.StandardBuyPrice.ToString("N2") BDT</dd>
+
+            <dt class="col-sm-4">Repair Price:</dt>
+            <dd class="col-sm-8">@Model.StandardRepairCost.ToString("N2") BDT</dd>
+
+            <dt class="col-sm-4">Sell Price:</dt>
+            <dd class="col-sm-8">@Model.StandardSellPrice.ToString("N2") BDT</dd>
+        </dl>
+
+        <div class="mb-3">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            <a asp-controller="ProductTransactions" asp-action="Create" asp-route-productId="@Model.Id" asp-route-type="Buy" class="btn btn-success">Record Buy</a>
+            <a asp-controller="ProductTransactions" asp-action="Create" asp-route-productId="@Model.Id" asp-route-type="Sell" class="btn btn-primary">Record Sell</a>
+        </div>
+    </div>
+</div>
+
+<h3>Transactions</h3>
+@if (ViewBag.Transactions != null && ((List<WorkshopAccounting.Models.ProductTransaction>)ViewBag.Transactions).Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Buy Price</th>
+                <th>Sell Price</th>
+                <th>Repair Price</th>
+                <th>Other Cost</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var transaction in (List<WorkshopAccounting.Models.ProductTransaction>)ViewBag.Transactions)
+            {
+                <tr>
+                    <td>@transaction.Date.ToString("yyyy-MM-dd")</td>
+                    <td>@transaction.Type</td>
+                    <td>@transaction.Quantity</td>
+                    <td>@transaction.BuyPrice.ToString("N2") BDT</td>
+                    <td>@transaction.SellPrice.ToString("N2") BDT</td>
+                    <td>@transaction.RepairPrice.ToString("N2") BDT</td>
+                    <td>@transaction.OtherCost.ToString("N2") BDT</td>
+                    <td>@transaction.TotalAmount.ToString("N2") BDT</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <strong>Total Purchased: @ViewBag.TotalPurchased.ToString("N2") BDT</strong>
+        </div>
+        <div class="col-md-4">
+            <strong>Total Sold: @ViewBag.TotalSold.ToString("N2") BDT</strong>
+        </div>
+        <div class="col-md-4">
+            <strong>Total Repair Cost: @ViewBag.TotalRepairCost.ToString("N2") BDT</strong>
+        </div>
+    </div>
+}
+else
+{
+    <p>No transactions found.</p>
+}
+

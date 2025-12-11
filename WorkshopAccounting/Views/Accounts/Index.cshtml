@@ -1,0 +1,148 @@
+@model Dictionary<WorkshopAccounting.Models.AccountType, List<WorkshopAccounting.Models.Account>>
+@{
+    ViewData["Title"] = "Chart of Accounts";
+}
+
+<h1>Chart of Accounts</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add New Account
+    </a>
+</div>
+
+@{
+    string GetAccountTypeName(WorkshopAccounting.Models.AccountType type)
+    {
+        return type switch
+        {
+            WorkshopAccounting.Models.AccountType.Asset or 
+            WorkshopAccounting.Models.AccountType.Cash or 
+            WorkshopAccounting.Models.AccountType.Bank or 
+            WorkshopAccounting.Models.AccountType.AccountsReceivable or 
+            WorkshopAccounting.Models.AccountType.Inventory => "Assets",
+            
+            WorkshopAccounting.Models.AccountType.Liability or 
+            WorkshopAccounting.Models.AccountType.AccountsPayable => "Liabilities",
+            
+            WorkshopAccounting.Models.AccountType.Equity or 
+            WorkshopAccounting.Models.AccountType.Capital or 
+            WorkshopAccounting.Models.AccountType.RetainedEarnings => "Equity",
+            
+            WorkshopAccounting.Models.AccountType.Revenue or 
+            WorkshopAccounting.Models.AccountType.SalesRevenue or 
+            WorkshopAccounting.Models.AccountType.OtherIncome => "Revenue",
+            
+            WorkshopAccounting.Models.AccountType.Expense or 
+            WorkshopAccounting.Models.AccountType.CostOfGoodsSold or 
+            WorkshopAccounting.Models.AccountType.OperatingExpense or 
+            WorkshopAccounting.Models.AccountType.SalaryExpense or 
+            WorkshopAccounting.Models.AccountType.RentExpense or 
+            WorkshopAccounting.Models.AccountType.TransportExpense or 
+            WorkshopAccounting.Models.AccountType.OtherExpense => "Expenses",
+            
+            _ => type.ToString()
+        };
+    }
+
+    string GetAccountTypeBadgeClass(WorkshopAccounting.Models.AccountType type)
+    {
+        return type switch
+        {
+            >= WorkshopAccounting.Models.AccountType.Asset and <= WorkshopAccounting.Models.AccountType.Inventory => "bg-primary",
+            >= WorkshopAccounting.Models.AccountType.Liability and <= WorkshopAccounting.Models.AccountType.AccountsPayable => "bg-warning",
+            >= WorkshopAccounting.Models.AccountType.Equity and <= WorkshopAccounting.Models.AccountType.RetainedEarnings => "bg-info",
+            >= WorkshopAccounting.Models.AccountType.Revenue and <= WorkshopAccounting.Models.AccountType.OtherIncome => "bg-success",
+            >= WorkshopAccounting.Models.AccountType.Expense and <= WorkshopAccounting.Models.AccountType.OtherExpense => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+@foreach (var group in Model.OrderBy(g => g.Key))
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <span class="badge @GetAccountTypeBadgeClass(group.Key) me-2">@GetAccountTypeName(group.Key)</span>
+                <span class="text-muted">(@group.Value.Count accounts)</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Account Name</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th style="width: 150px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var account in group.Value.OrderBy(a => a.Code))
+                        {
+                            <tr>
+                                <td><strong>@account.Code</strong></td>
+                                <td>@account.Name</td>
+                                <td>
+                                    <span class="badge bg-secondary">@account.Type</span>
+                                </td>
+                                <td>@(account.Description ?? "-")</td>
+                                <td>
+                                    @if (account.IsActive)
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-1 align-items-center">
+                                        <a asp-action="Details" asp-route-id="@account.Id" class="btn btn-sm btn-info" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@account.Id" class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@account.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this account?');">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No accounts found. <a asp-action="Create">Create the first account</a>.</div>
+}
+

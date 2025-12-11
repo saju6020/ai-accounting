@@ -1,0 +1,48 @@
+@model WorkshopAccounting.Models.Payment
+@{
+    ViewData["Title"] = "Add Payment";
+    var bill = ViewBag.Bill as WorkshopAccounting.Models.Bill;
+}
+
+<h1>Add Payment for Bill @bill?.BillNumber</h1>
+
+<form asp-action="AddPayment" method="post">
+    <input type="hidden" asp-for="BillId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="PaymentDate" class="form-label"></label>
+        <input asp-for="PaymentDate" type="date" class="form-control" />
+        <span asp-validation-for="PaymentDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Method" class="form-label"></label>
+        <select asp-for="Method" asp-items="Html.GetEnumSelectList<WorkshopAccounting.Models.PaymentMethod>()" class="form-select"></select>
+        <span asp-validation-for="Method" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ReferenceNumber" class="form-label"></label>
+        <input asp-for="ReferenceNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Payment</button>
+    <a asp-action="Details" asp-route-id="@Model.BillId" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

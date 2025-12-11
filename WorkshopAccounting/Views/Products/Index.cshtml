@@ -1,0 +1,47 @@
+@model IEnumerable<WorkshopAccounting.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Products</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Create New Product</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>No products found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Buy Price</th>
+                <th>Sell Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.Name</td>
+                    <td>@product.Category?.Name</td>
+                    <td>@product.StockQuantity</td>
+                    <td>@product.StandardBuyPrice.ToString("N2") BDT</td>
+                    <td>@product.StandardSellPrice.ToString("N2") BDT</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-warning">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

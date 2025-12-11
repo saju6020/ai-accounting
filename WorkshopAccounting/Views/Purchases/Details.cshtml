@@ -1,0 +1,70 @@
+@model WorkshopAccounting.Models.Purchase
+@{
+    ViewData["Title"] = "Purchase Details";
+}
+
+<h1>Purchase Details</h1>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">@Model.PurchaseNumber</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">Purchase Number:</dt>
+                    <dd class="col-sm-8"><strong>@Model.PurchaseNumber</strong></dd>
+
+                    <dt class="col-sm-4">Purchase Date:</dt>
+                    <dd class="col-sm-8">@Model.PurchaseDate.ToString("dd MMMM yyyy")</dd>
+
+                    <dt class="col-sm-4">Product:</dt>
+                    <dd class="col-sm-8">@Model.Product?.Name</dd>
+
+                    <dt class="col-sm-4">Source:</dt>
+                    <dd class="col-sm-8">@(Model.Source ?? "-")</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">Quantity:</dt>
+                    <dd class="col-sm-8"><strong>@Model.Quantity</strong></dd>
+
+                    <dt class="col-sm-4">Unit Price:</dt>
+                    <dd class="col-sm-8">@Model.UnitPrice.ToString("N2") BDT</dd>
+
+                    <dt class="col-sm-4">Repair Cost:</dt>
+                    <dd class="col-sm-8">@Model.RepairCost.ToString("N2") BDT</dd>
+
+                    <dt class="col-sm-4">Other Costs:</dt>
+                    <dd class="col-sm-8">@Model.OtherCosts.ToString("N2") BDT</dd>
+
+                    <dt class="col-sm-4">Total Cost:</dt>
+                    <dd class="col-sm-8"><h4 class="text-primary">@Model.TotalCost.ToString("N2") BDT</h4></dd>
+                </dl>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+            <hr />
+            <div class="row">
+                <div class="col-12">
+                    <dt>Notes:</dt>
+                    <dd>@Model.Notes</dd>
+                </div>
+            </div>
+        }
+
+        <hr />
+        <div class="mt-3">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Edit
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>

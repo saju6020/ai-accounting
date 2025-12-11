@@ -1,0 +1,180 @@
+@model WorkshopAccounting.Models.Challan
+@{
+    ViewData["Title"] = "Edit Challan";
+}
+
+<h1>Edit Challan</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Edit" method="post" id="challanForm">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="ChallanNumber" class="form-label"></label>
+                <input asp-for="ChallanNumber" class="form-control" readonly />
+                <span asp-validation-for="ChallanNumber" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="ChallanDate" class="form-label"></label>
+                <input asp-for="ChallanDate" type="date" class="form-control" />
+                <span asp-validation-for="ChallanDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerAddress" class="form-label"></label>
+        <textarea asp-for="CustomerAddress" class="form-control"></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="CustomerPhone" class="form-label"></label>
+                <input asp-for="CustomerPhone" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="CustomerEmail" class="form-label"></label>
+                <input asp-for="CustomerEmail" class="form-control" />
+            </div>
+        </div>
+    </div>
+
+    <h3>Items</h3>
+    <div id="itemsContainer">
+        @if (Model.Items != null && Model.Items.Any())
+        {
+            var index = 0;
+            foreach (var item in Model.Items)
+            {
+                <div class="item-row mb-3 border p-3">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="form-label">Product <span class="text-danger">*</span></label>
+                            <select name="items[@index].ProductId" class="form-select product-select" data-index="@index" required>
+                                <option value="">-- Select Product --</option>
+                                @foreach (var product in (SelectList)ViewBag.Products)
+                                {
+                                    <option value="@product.Value" data-name="@product.Text" selected="@(product.Value == item.ProductId.ToString())">@product.Text</option>
+                                }
+                            </select>
+                            <input type="hidden" name="items[@index].ProductName" class="product-name-hidden" value="@item.ProductName">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Quantity <span class="text-danger">*</span></label>
+                            <input type="number" name="items[@index].Quantity" class="form-control" value="@item.Quantity" min="1" required />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Description</label>
+                            <input type="text" name="items[@index].Description" class="form-control" value="@item.Description" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Serial Number</label>
+                            <input type="text" name="items[@index].SerialNumber" class="form-control" value="@item.SerialNumber" />
+                        </div>
+                    </div>
+                </div>
+                index++;
+            }
+        }
+        else
+        {
+            <div class="item-row mb-3 border p-3">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Product <span class="text-danger">*</span></label>
+                        <select name="items[0].ProductId" class="form-select product-select" data-index="0" required>
+                            <option value="">-- Select Product --</option>
+                            @foreach (var product in (SelectList)ViewBag.Products)
+                            {
+                                <option value="@product.Value" data-name="@product.Text">@product.Text</option>
+                            }
+                        </select>
+                        <input type="hidden" name="items[0].ProductName" class="product-name-hidden" value="">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Quantity <span class="text-danger">*</span></label>
+                        <input type="number" name="items[0].Quantity" class="form-control" value="1" min="1" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Description</label>
+                        <input type="text" name="items[0].Description" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Serial Number</label>
+                        <input type="text" name="items[0].SerialNumber" class="form-control" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <button type="button" class="btn btn-secondary mb-3" onclick="addItem()">Add Item</button>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Challan</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        let itemIndex = @(Model.Items?.Count() ?? 1);
+        function addItem() {
+            const container = document.getElementById('itemsContainer');
+            const newRow = container.firstElementChild.cloneNode(true);
+            newRow.querySelectorAll('input, select').forEach(el => {
+                const name = el.getAttribute('name');
+                if (name) {
+                    el.setAttribute('name', name.replace(/items\[\d+\]/, `items[${itemIndex}]`));
+                    if (el.type === 'number') {
+                        el.value = el.min || '1';
+                    } else if (!el.classList.contains('product-name-hidden')) {
+                        el.value = '';
+                    }
+                }
+                const dataIndex = el.getAttribute('data-index');
+                if (dataIndex !== null) {
+                    el.setAttribute('data-index', itemIndex);
+                }
+            });
+            container.appendChild(newRow);
+            itemIndex++;
+        }
+
+        // Sync ProductName when product selection changes
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('product-select')) {
+                const idx = e.target.getAttribute('data-index');
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const productName = selectedOption.getAttribute('data-name') || '';
+                const hiddenInput = e.target.closest('.item-row').querySelector('.product-name-hidden');
+                if (hiddenInput) {
+                    hiddenInput.value = productName;
+                }
+            }
+        });
+    </script>
+}
+

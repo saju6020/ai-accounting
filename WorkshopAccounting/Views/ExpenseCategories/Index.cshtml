@@ -1,0 +1,27 @@
+@model IEnumerable<WorkshopAccounting.Models.ExpenseCategory>
+@{
+    ViewData["Title"] = "Expense Categories";
+}
+
+<h1>Expense Categories</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Add Category</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

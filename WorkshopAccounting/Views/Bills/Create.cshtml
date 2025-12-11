@@ -1,0 +1,106 @@
+@model WorkshopAccounting.Models.Bill
+@{
+    ViewData["Title"] = "Create Bill";
+    var invoiceId = ViewContext.RouteData.Values["invoiceId"] ?? Context.Request.Query["invoiceId"].ToString();
+}
+
+<h1>Create Bill from Invoice</h1>
+
+<form asp-action="Create" method="post" id="billForm">
+    <input type="hidden" name="invoiceId" value="@(Model?.InvoiceId ?? invoiceId)" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="BillNumber" class="form-label"></label>
+                <input asp-for="BillNumber" class="form-control" readonly />
+                <span asp-validation-for="BillNumber" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="BillDate" class="form-label"></label>
+                <input asp-for="BillDate" type="date" class="form-control" />
+                <span asp-validation-for="BillDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <h3>Items from Invoice</h3>
+    <div id="itemsContainer">
+        @if (Model?.Items != null && Model.Items.Any())
+        {
+            var index = 0;
+            foreach (var item in Model.Items)
+            {
+                <div class="item-row mb-3 border p-3">
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <label class="form-label">Item Name</label>
+                            <input type="text" name="items[@index].ItemName" class="form-control" value="@item.ItemName" />
+                            @if (item.ProductId.HasValue)
+                            {
+                                <input type="hidden" name="items[@index].ProductId" value="@item.ProductId" />
+                            }
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" name="items[@index].Quantity" class="form-control quantity-input" value="@item.Quantity" min="1" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Unit Price</label>
+                            <input type="number" step="0.01" name="items[@index].UnitPrice" class="form-control unitprice-input" value="@item.UnitPrice" min="0" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Total Price</label>
+                            <input type="number" step="0.01" name="items[@index].TotalPrice" class="form-control totalprice-input" value="@item.TotalPrice" min="0" />
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(item.Description))
+                    {
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <label class="form-label">Description</label>
+                                <input type="text" name="items[@index].Description" class="form-control" value="@item.Description" />
+                            </div>
+                        </div>
+                    }
+                </div>
+                index++;
+            }
+        }
+        else
+        {
+            <p class="text-danger">No items found on invoice. Cannot create bill.</p>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Bill</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        // Auto-calculate total price when quantity or unit price changes
+        document.addEventListener('input', function (e) {
+            if (e.target.classList.contains('quantity-input') || e.target.classList.contains('unitprice-input')) {
+                const row = e.target.closest('.item-row');
+                const qtyInput = row.querySelector('.quantity-input');
+                const unitInput = row.querySelector('.unitprice-input');
+                const totalInput = row.querySelector('.totalprice-input');
+                const qty = parseFloat(qtyInput.value) || 0;
+                const unit = parseFloat(unitInput.value) || 0;
+                totalInput.value = (qty * unit).toFixed(2);
+            }
+        });
+    </script>
+}
+

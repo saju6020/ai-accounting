@@ -1,0 +1,81 @@
+@model WorkshopAccounting.Models.Purchase
+@{
+    ViewData["Title"] = "Create Purchase";
+}
+
+<h1>Record Purchase</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="PurchaseNumber" class="form-label"></label>
+                <input asp-for="PurchaseNumber" class="form-control" readonly />
+                <span asp-validation-for="PurchaseNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PurchaseDate" class="form-label"></label>
+                <input asp-for="PurchaseDate" type="date" class="form-control" />
+                <span asp-validation-for="PurchaseDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProductId" class="form-label">Product</label>
+                <select asp-for="ProductId" asp-items="ViewBag.ProductId" class="form-select">
+                    <option value="">-- Select Product --</option>
+                </select>
+                <span asp-validation-for="ProductId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" class="form-control" type="number" min="1" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="UnitPrice" class="form-label"></label>
+                <input asp-for="UnitPrice" class="form-control" type="number" step="0.01" min="0" />
+                <span asp-validation-for="UnitPrice" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RepairCost" class="form-label"></label>
+                <input asp-for="RepairCost" class="form-control" type="number" step="0.01" min="0" value="0" />
+                <span asp-validation-for="RepairCost" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="OtherCosts" class="form-label"></label>
+                <input asp-for="OtherCosts" class="form-control" type="number" step="0.01" min="0" value="0" />
+                <span asp-validation-for="OtherCosts" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Source" class="form-label">Purchase Source</label>
+                <input asp-for="Source" class="form-control" placeholder="e.g., ABC Company" />
+                <span asp-validation-for="Source" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Create Purchase</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

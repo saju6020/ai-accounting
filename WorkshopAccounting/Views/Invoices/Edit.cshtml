@@ -1,0 +1,174 @@
+@model WorkshopAccounting.Models.Invoice
+@{
+    ViewData["Title"] = "Edit Invoice";
+    var products = ViewBag.Products as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+}
+
+<h1>Edit Invoice</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Edit" method="post" id="invoiceForm">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="InvoiceNumber" class="form-label"></label>
+                <input asp-for="InvoiceNumber" class="form-control" readonly />
+                <span asp-validation-for="InvoiceNumber" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="InvoiceDate" class="form-label"></label>
+                <input asp-for="InvoiceDate" type="date" class="form-control" />
+                <span asp-validation-for="InvoiceDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label asp-for="Tax" class="form-label"></label>
+                <input asp-for="Tax" class="form-control" min="0" step="0.01" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label asp-for="Discount" class="form-label"></label>
+                <input asp-for="Discount" class="form-control" min="0" step="0.01" />
+            </div>
+        </div>
+    </div>
+
+    <h3>Items</h3>
+    <div id="itemsContainer">
+        @if (Model?.Items != null && Model.Items.Any())
+        {
+            var idx = 0;
+            foreach (var item in Model.Items)
+            {
+                <div class="item-row mb-3 border p-3">
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <label class="form-label">Product</label>
+                            <select name="items[@idx].ProductId" class="form-select product-select" data-index="@idx">
+                                <option value="">-- Select Product --</option>
+                                @foreach (var p in products)
+                                {
+                                    var pid = (int)p.Id;
+                                    var pname = (string)p.Name;
+                                    if (pid == item.ProductId)
+                                    {
+                                        <option value="@pid" data-name="@pname" selected>@pname</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@pid" data-name="@pname">@pname</option>
+                                    }
+                                }
+                            </select>
+                            <input type="hidden" name="items[@idx].ProductName" class="product-name-hidden" value="@item.ProductName" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" name="items[@idx].Quantity" class="form-control quantity-input" value="@item.Quantity" min="1" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Unit Price</label>
+                            <input type="number" step="0.01" name="items[@idx].UnitPrice" class="form-control unitprice-input" value="@item.UnitPrice" min="0" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Total Price</label>
+                            <input type="number" step="0.01" name="items[@idx].TotalPrice" class="form-control totalprice-input" value="@item.TotalPrice" min="0" />
+                        </div>
+                    </div>
+                </div>
+                idx++;
+            }
+        }
+    </div>
+
+    <button type="button" class="btn btn-secondary mb-3" onclick="addItem()">Add Item</button>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Invoice</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        let itemIndex = @(Model?.Items?.Count() ?? 1);
+        function addItem() {
+            const container = document.getElementById('itemsContainer');
+            const newRow = container.firstElementChild.cloneNode(true);
+            newRow.querySelectorAll('input, select').forEach(el => {
+                const name = el.getAttribute('name');
+                if (name) {
+                    el.setAttribute('name', name.replace(/items\[\d+\]/, `items[${itemIndex}]`));
+                    if (el.type === 'number') {
+                        if (el.classList.contains('quantity-input')) {
+                            el.value = '1';
+                        } else {
+                            el.value = '0';
+                        }
+                    } else if (!el.classList.contains('product-name-hidden')) {
+                        el.value = '';
+                    }
+                }
+                const dataIndex = el.getAttribute('data-index');
+                if (dataIndex !== null) {
+                    el.setAttribute('data-index', itemIndex);
+                }
+                if (el.tagName === 'SELECT') {
+                    el.selectedIndex = 0;
+                }
+            });
+            container.appendChild(newRow);
+            itemIndex++;
+        }
+
+        // Sync ProductName when product selection changes
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('product-select')) {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const productName = selectedOption.getAttribute('data-name') || '';
+                const hiddenInput = e.target.closest('.item-row').querySelector('.product-name-hidden');
+                if (hiddenInput) {
+                    hiddenInput.value = productName;
+                }
+            }
+        });
+
+        // Auto-calculate total price
+        document.addEventListener('input', function (e) {
+            if (e.target.classList.contains('quantity-input') || e.target.classList.contains('unitprice-input')) {
+                const row = e.target.closest('.item-row');
+                const qtyInput = row.querySelector('.quantity-input');
+                const unitInput = row.querySelector('.unitprice-input');
+                const totalInput = row.querySelector('.totalprice-input');
+                const qty = parseFloat(qtyInput.value) || 0;
+                const unit = parseFloat(unitInput.value) || 0;
+                totalInput.value = (qty * unit).toFixed(2);
+            }
+        });
+    </script>
+}
+

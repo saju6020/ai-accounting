@@ -1,0 +1,56 @@
+@model IEnumerable<WorkshopAccounting.Models.Challan>
+@{
+    ViewData["Title"] = "Delivery Challans";
+}
+
+<h1>Delivery Challans</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Create Challan</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>No challans found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Challan Number</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Items</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var challan in Model)
+            {
+                <tr>
+                    <td>@challan.ChallanNumber</td>
+                    <td>@challan.ChallanDate.ToString("yyyy-MM-dd")</td>
+                    <td>@challan.CustomerName</td>
+                    <td>
+                        <span class="badge bg-@(challan.Status == WorkshopAccounting.Models.ChallanStatus.Delivered ? "success" : challan.Status == WorkshopAccounting.Models.ChallanStatus.InTransit ? "warning" : challan.Status == WorkshopAccounting.Models.ChallanStatus.Cancelled ? "danger" : "secondary")">@challan.Status</span>
+                    </td>
+                    <td>@challan.TotalItems</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@challan.Id" class="btn btn-sm btn-info">Details</a>
+                        @if (challan.CanEdit)
+                        {
+                            <a asp-action="Edit" asp-route-id="@challan.Id" class="btn btn-sm btn-warning">Edit</a>
+                        }
+                        @if (challan.CanCreateInvoice)
+                        {
+                            <a asp-controller="Invoices" asp-action="Create" asp-route-challanId="@challan.Id" class="btn btn-sm btn-success">Create Invoice</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

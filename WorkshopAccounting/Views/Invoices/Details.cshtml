@@ -1,0 +1,83 @@
+@model WorkshopAccounting.Models.Invoice
+@{
+    ViewData["Title"] = "Invoice Details";
+}
+
+<h1>Invoice Details</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Invoice Number:</dt>
+            <dd class="col-sm-8">@Model.InvoiceNumber</dd>
+
+            @if (Model.ChallanId.HasValue && Model.Challan != null)
+            {
+                <dt class="col-sm-4">Challan Number:</dt>
+                <dd class="col-sm-8">
+                    <a asp-controller="Challans" asp-action="Details" asp-route-id="@Model.Challan.Id">@Model.Challan.ChallanNumber</a>
+                </dd>
+            }
+
+            <dt class="col-sm-4">Date:</dt>
+            <dd class="col-sm-8">@Model.InvoiceDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-4">Customer:</dt>
+            <dd class="col-sm-8">@Model.CustomerName</dd>
+
+            <dt class="col-sm-4">Total Amount:</dt>
+            <dd class="col-sm-8">@Model.TotalAmount.ToString("N2") BDT</dd>
+
+            <dt class="col-sm-4">Paid Amount:</dt>
+            <dd class="col-sm-8">@Model.PaidAmount.ToString("N2") BDT</dd>
+
+            <dt class="col-sm-4">Balance:</dt>
+            <dd class="col-sm-8">@Model.Balance.ToString("N2") BDT</dd>
+
+            <dt class="col-sm-4">Status:</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-@(Model.Status == WorkshopAccounting.Models.InvoiceStatus.Paid ? "success" : Model.Status == WorkshopAccounting.Models.InvoiceStatus.PartiallyPaid ? "warning" : Model.Status == WorkshopAccounting.Models.InvoiceStatus.Cancelled ? "danger" : "secondary")">@Model.Status</span>
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<h3>Items</h3>
+@if (Model.Items != null && Model.Items.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("N2") BDT</td>
+                    <td>@item.TotalPrice.ToString("N2") BDT</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    @if (Model.CanEdit)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    }
+    <a asp-action="AddPayment" asp-route-id="@Model.Id" class="btn btn-success">Add Payment</a>
+    @if (Model.CanCreateBill)
+    {
+        <a asp-controller="Bills" asp-action="Create" asp-route-invoiceId="@Model.Id" class="btn btn-primary">Create Bill</a>
+    }
+</div>
+

@@ -1,0 +1,79 @@
+@model WorkshopAccounting.Models.Account
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<h1>Create New Account</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Code" class="form-label">Account Code <span class="text-danger">*</span></label>
+                <input asp-for="Code" class="form-control" placeholder="e.g., 1001, 4001" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+                <small class="form-text text-muted">Unique code for the account (e.g., 1001 for Cash, 4001 for Sales Revenue)</small>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Account Name <span class="text-danger">*</span></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Type" class="form-label">Account Type <span class="text-danger">*</span></label>
+                <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<WorkshopAccounting.Models.AccountType>()">
+                    <option value="">-- Select Account Type --</option>
+                </select>
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="IsActive" class="form-check-input" checked />
+                <label asp-for="IsActive" class="form-check-label">Active</label>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Create Account
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Account Type Guidelines</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><strong>Assets (1000-1999):</strong> Cash, Bank, Accounts Receivable, Inventory</li>
+                    <li><strong>Liabilities (2000-2999):</strong> Accounts Payable</li>
+                    <li><strong>Equity (3000-3999):</strong> Capital, Retained Earnings</li>
+                    <li><strong>Revenue (4000-4999):</strong> Sales Revenue, Other Income</li>
+                    <li><strong>Expenses (5000-5999):</strong> Cost of Goods Sold, Operating Expense, etc.</li>
+                </ul>
+                <p class="text-muted small">
+                    <strong>Note:</strong> Revenue accounts should end with "Income" and Expense accounts should end with "Expense".
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

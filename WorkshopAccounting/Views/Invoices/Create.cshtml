@@ -1,0 +1,156 @@
+@model WorkshopAccounting.Models.Invoice
+@{
+    ViewData["Title"] = "Create Invoice";
+    var challanId = Model?.ChallanId ?? (int.TryParse(Context.Request.Query["challanId"], out var qid) ? qid : 0);
+    var products = ViewBag.Products as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+    bool fromChallan = challanId > 0;
+}
+
+<h1>Create Invoice @(fromChallan ? "from Challan" : "(Manual)")</h1>
+
+<form asp-action="Create" method="post" id="invoiceForm">
+    <input type="hidden" name="challanId" value="@challanId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="InvoiceNumber" class="form-label"></label>
+                <input asp-for="InvoiceNumber" class="form-control" readonly />
+                <span asp-validation-for="InvoiceNumber" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="InvoiceDate" class="form-label"></label>
+                <input asp-for="InvoiceDate" type="date" class="form-control" />
+                <span asp-validation-for="InvoiceDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+<h3>Items</h3>
+<div id="itemsContainer">
+    @{
+        var idx = 0;
+        var items = (Model?.Items != null && Model.Items.Any()) ? Model.Items.ToList() : new List<WorkshopAccounting.Models.InvoiceItem> { new WorkshopAccounting.Models.InvoiceItem() { Quantity = 1 } };
+    }
+    @foreach (var item in items)
+    {
+        <div class="item-row mb-3 border p-3">
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label class="form-label">Product</label>
+                    <select name="items[@idx].ProductId" class="form-select product-select" data-index="@idx">
+                        <option value="">-- Select Product --</option>
+                        @foreach (var p in products)
+                        {
+                            var pid = (int)p.Id;
+                            var pname = (string)p.Name;
+                            if (pid == item.ProductId)
+                            {
+                                <option value="@pid" data-name="@pname" selected>@pname</option>
+                            }
+                            else
+                            {
+                                <option value="@pid" data-name="@pname">@pname</option>
+                            }
+                        }
+                    </select>
+                    <input type="hidden" name="items[@idx].ProductName" class="product-name-hidden" value="@item.ProductName" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" name="items[@idx].Quantity" class="form-control quantity-input" value="@(item.Quantity > 0 ? item.Quantity : 1)" min="1" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Unit Price</label>
+                    <input type="number" step="0.01" name="items[@idx].UnitPrice" class="form-control unitprice-input" value="@(item.UnitPrice)" min="0" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Total Price</label>
+                    <input type="number" step="0.01" name="items[@idx].TotalPrice" class="form-control totalprice-input" value="@(item.TotalPrice)" min="0" />
+                </div>
+            </div>
+        </div>
+        idx++;
+    }
+</div>
+
+<div class="d-flex gap-2 mb-3">
+    <button type="button" class="btn btn-secondary" onclick="addItem()">Add Item</button>
+    <button type="submit" class="btn btn-primary">Create Invoice</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function updateNames() {
+            document.querySelectorAll('#itemsContainer .item-row').forEach((row, index) => {
+                row.querySelectorAll('input, select').forEach(el => {
+                    const name = el.getAttribute('name');
+                    if (name) {
+                        el.setAttribute('name', name.replace(/items\\[\\d+\\]/, `items[${index}]`));
+                    }
+                    if (el.classList.contains('product-select')) {
+                        el.setAttribute('data-index', index.toString());
+                    }
+                });
+            });
+        }
+
+        function addItem() {
+            const container = document.getElementById('itemsContainer');
+            const template = container.firstElementChild.cloneNode(true);
+            template.querySelectorAll('input, select').forEach(el => {
+                if (el.classList.contains('product-select')) {
+                    el.value = '';
+                } else if (el.classList.contains('product-name-hidden')) {
+                    el.value = '';
+                } else if (el.classList.contains('quantity-input')) {
+                    el.value = '1';
+                } else {
+                    el.value = '';
+                }
+            });
+            container.appendChild(template);
+            updateNames();
+        }
+
+        // sync product name hidden input
+        document.addEventListener('change', function (e) {
+            if (e.target.classList.contains('product-select')) {
+                const select = e.target;
+                const row = select.closest('.item-row');
+                const hidden = row.querySelector('.product-name-hidden');
+                const selected = select.options[select.selectedIndex];
+                const pname = selected ? selected.getAttribute('data-name') || '' : '';
+                if (hidden) {
+                    hidden.value = pname;
+                }
+            }
+        });
+
+        // auto-calc total price when quantity or unit price changes
+        document.addEventListener('input', function (e) {
+            if (e.target.classList.contains('quantity-input') || e.target.classList.contains('unitprice-input')) {
+                const row = e.target.closest('.item-row');
+                const qtyInput = row.querySelector('.quantity-input');
+                const unitInput = row.querySelector('.unitprice-input');
+                const totalInput = row.querySelector('.totalprice-input');
+                const qty = parseFloat(qtyInput.value) || 0;
+                const unit = parseFloat(unitInput.value) || 0;
+                totalInput.value = (qty * unit).toFixed(2);
+            }
+        });
+    </script>
+}
+

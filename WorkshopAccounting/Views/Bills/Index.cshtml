@@ -1,0 +1,58 @@
+@model IEnumerable<WorkshopAccounting.Models.Bill>
+@{
+    ViewData["Title"] = "Bills (Money Out)";
+}
+
+<h1>Bills (Money Out)</h1>
+
+@if (!Model.Any())
+{
+    <p>No bills found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Bill Number</th>
+                <th>Date</th>
+                <th>Customer/Supplier</th>
+                <th>Total Amount</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bill in Model)
+            {
+                <tr class="@(bill.IsOverdue ? "table-danger" : "")">
+                    <td>@bill.BillNumber</td>
+                    <td>@bill.BillDate.ToString("yyyy-MM-dd")</td>
+                    <td>@bill.CustomerName</td>
+                    <td>@bill.TotalAmount.ToString("N2") BDT</td>
+                    <td>@bill.PaidAmount.ToString("N2") BDT</td>
+                    <td>@bill.Balance.ToString("N2") BDT</td>
+                    <td>@(bill.DueDate?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                    <td>
+                        <span class="badge bg-@(bill.Status == WorkshopAccounting.Models.BillStatus.Paid ? "success" : bill.Status == WorkshopAccounting.Models.BillStatus.PartiallyPaid ? "warning" : bill.Status == WorkshopAccounting.Models.BillStatus.Cancelled ? "danger" : "secondary")">@bill.Status</span>
+                        @if (bill.IsOverdue)
+                        {
+                            <span class="badge bg-danger">Overdue</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@bill.Id" class="btn btn-sm btn-info">Details</a>
+                        @if (bill.CanEdit)
+                        {
+                            <a asp-action="Edit" asp-route-id="@bill.Id" class="btn btn-sm btn-warning">Edit</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

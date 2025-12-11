@@ -1,0 +1,94 @@
+@model WorkshopAccounting.ViewModels.RoleUsersViewModel
+@{
+    ViewData["Title"] = $"Manage Users - {Model.RoleName}";
+}
+
+<h1>Manage Users for Role: <span class="badge bg-primary">@Model.RoleName</span></h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Users in Role</h3>
+        @if (Model.UsersInRole.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model.UsersInRole)
+                        {
+                            <tr>
+                                <td>@user.FullName</td>
+                                <td>@user.Email</td>
+                                <td>
+                                    <form asp-action="RemoveUserFromRole" method="post" class="d-inline">
+                                        <input type="hidden" name="roleId" value="@Model.RoleId" />
+                                        <input type="hidden" name="userId" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Remove">
+                                            <i class="bi bi-x-circle"></i> Remove
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">No users assigned to this role.</p>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <h3>Add User to Role</h3>
+        <form asp-action="AddUserToRole" method="post">
+            <input type="hidden" name="roleId" value="@Model.RoleId" />
+            <div class="mb-3">
+                <label class="form-label">Select User</label>
+                <select name="userId" class="form-select" required>
+                    <option value="">-- Select User --</option>
+                    @foreach (var user in Model.AllUsers)
+                    {
+                        @if (!Model.UsersInRole.Any(u => u.Id == user.Value))
+                        {
+                            <option value="@user.Value">@user.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Add User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Back to Roles</a>
+</div>
+

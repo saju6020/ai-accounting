@@ -1,0 +1,42 @@
+@model IEnumerable<WorkshopAccounting.Models.Expense>
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+<h1>Expenses</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Add Expense</a>
+</div>
+
+@if (ViewBag.TotalExpense != null)
+{
+    <div class="mb-3">
+        <strong>Total Expenses: @ViewBag.TotalExpense.ToString("N2") BDT</strong>
+    </div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Paid To</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var expense in Model)
+        {
+            <tr>
+                <td>@expense.Date.ToString("yyyy-MM-dd")</td>
+                <td>@expense.Category?.Name</td>
+                <td>@expense.Amount.ToString("N2") BDT</td>
+                <td>@expense.PaidTo</td>
+                <td>@expense.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

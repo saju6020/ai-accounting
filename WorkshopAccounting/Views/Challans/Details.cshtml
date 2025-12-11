@@ -1,0 +1,84 @@
+@model WorkshopAccounting.Models.Challan
+@{
+    ViewData["Title"] = "Challan Details";
+}
+
+<h1>Challan Details</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Challan Number:</dt>
+            <dd class="col-sm-8">@Model.ChallanNumber</dd>
+
+            <dt class="col-sm-4">Date:</dt>
+            <dd class="col-sm-8">@Model.ChallanDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-4">Customer:</dt>
+            <dd class="col-sm-8">@Model.CustomerName</dd>
+
+            <dt class="col-sm-4">Status:</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-@(Model.Status == WorkshopAccounting.Models.ChallanStatus.Delivered ? "success" : Model.Status == WorkshopAccounting.Models.ChallanStatus.InTransit ? "warning" : Model.Status == WorkshopAccounting.Models.ChallanStatus.Cancelled ? "danger" : "secondary")">@Model.Status</span>
+            </dd>
+
+            @if (Model.Invoices != null && Model.Invoices.Any())
+            {
+                <dt class="col-sm-4">Invoice(s):</dt>
+                <dd class="col-sm-8">
+                    @foreach (var invoice in Model.Invoices)
+                    {
+                        <a asp-controller="Invoices" asp-action="Details" asp-route-id="@invoice.Id" class="badge bg-info text-decoration-none me-1">
+                            @invoice.InvoiceNumber
+                        </a>
+                    }
+                </dd>
+            }
+        </dl>
+    </div>
+</div>
+
+<h3>Items</h3>
+@if (Model.Items != null && Model.Items.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Description</th>
+                <th>Serial Number</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Description</td>
+                    <td>@item.SerialNumber</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="mt-3 d-flex gap-2 align-items-start">
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    @if (Model.CanEdit)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    }
+    @if (Model.CanCreateInvoice && Model.Items != null && Model.Items.Any())
+    {
+        <a asp-controller="Invoices" asp-action="Create" asp-route-challanId="@Model.Id" class="btn btn-success">Create Invoice</a>
+    }
+    else
+    {
+        <button class="btn btn-success" disabled title="@(Model.Invoices != null && Model.Invoices.Any() ? "Invoice already created from this challan" : "Add items to challan before creating invoice")">
+            Create Invoice
+        </button>
+    }
+</div>
+

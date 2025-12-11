@@ -1,0 +1,68 @@
+@model WorkshopAccounting.Models.InventoryTransaction
+@{
+    ViewData["Title"] = "Inventory Transaction Details";
+}
+
+<h1>Inventory Transaction Details</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Transaction Date:</dt>
+            <dd class="col-sm-8">@Model.TransactionDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-4">Product:</dt>
+            <dd class="col-sm-8">@Model.Product?.Name</dd>
+
+            <dt class="col-sm-4">Type:</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-@(Model.Type == WorkshopAccounting.Models.InventoryTransactionType.StockIn ? "success" : Model.Type == WorkshopAccounting.Models.InventoryTransactionType.StockOut ? "danger" : Model.Type == WorkshopAccounting.Models.InventoryTransactionType.Return ? "info" : "warning")">
+                    @Model.Type
+                </span>
+            </dd>
+
+            <dt class="col-sm-4">Quantity:</dt>
+            <dd class="col-sm-8">
+                @if (Model.Type == WorkshopAccounting.Models.InventoryTransactionType.StockIn || Model.Type == WorkshopAccounting.Models.InventoryTransactionType.Return)
+                {
+                    <span class="text-success">+@Model.Quantity</span>
+                }
+                else
+                {
+                    <span class="text-danger">-@Model.Quantity</span>
+                }
+            </dd>
+
+            <dt class="col-sm-4">Reference Number:</dt>
+            <dd class="col-sm-8">@(Model.ReferenceNumber ?? "N/A")</dd>
+
+            <dt class="col-sm-4">Description:</dt>
+            <dd class="col-sm-8">@Model.Description</dd>
+
+            @if (!string.IsNullOrEmpty(Model.Notes))
+            {
+                <dt class="col-sm-4">Notes:</dt>
+                <dd class="col-sm-8">@Model.Notes</dd>
+            }
+
+            @if (Model.ChallanId.HasValue)
+            {
+                <dt class="col-sm-4">Related Challan:</dt>
+                <dd class="col-sm-8">
+                    <a asp-controller="Challans" asp-action="Details" asp-route-id="@Model.ChallanId">View Challan</a>
+                </dd>
+            }
+
+            @if (Model.ProductTransactionId.HasValue)
+            {
+                <dt class="col-sm-4">Related Transaction:</dt>
+                <dd class="col-sm-8">Transaction #@Model.ProductTransactionId</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
