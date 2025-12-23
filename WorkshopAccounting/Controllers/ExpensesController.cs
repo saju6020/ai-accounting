@@ -1,14 +1,28 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using WorkshopAccounting.Data;
 using WorkshopAccounting.Models;
+using WorkshopAccounting.Services;
 using WorkshopAccounting.Services.Accounting;
 
 namespace WorkshopAccounting.Controllers;
 
 [Authorize(Roles = "Admin,CompanyManager")]
-public class ExpensesController(IAccountingService accountingService) : Controller
+public class ExpensesController : Controller
 {
+    private readonly IAccountingService accountingService;
+    private readonly IStaffService staffService;
+    private readonly ApplicationDbContext dbContext;
+
+    public ExpensesController(IAccountingService accountingService, IStaffService staffService, ApplicationDbContext dbContext)
+    {
+        this.accountingService = accountingService;
+        this.staffService = staffService;
+        this.dbContext = dbContext;
+    }
+
     public async Task<IActionResult> Index()
     {
         var expenses = await accountingService.GetExpensesAsync();
@@ -21,6 +35,7 @@ public class ExpensesController(IAccountingService accountingService) : Controll
     public async Task<IActionResult> Create()
     {
         await PopulateCategories();
+        await PopulateStaff();
         return View(new Expense { Date = DateTime.Today });
     }
 
@@ -31,6 +46,7 @@ public class ExpensesController(IAccountingService accountingService) : Controll
         if (!ModelState.IsValid)
         {
             await PopulateCategories();
+            await PopulateStaff();
             return View(expense);
         }
 
@@ -42,6 +58,12 @@ public class ExpensesController(IAccountingService accountingService) : Controll
     {
         var categories = await accountingService.GetExpenseCategoriesAsync();
         ViewBag.ExpenseCategoryId = new SelectList(categories, "Id", "Name");
+    }
+
+    private async Task PopulateStaff()
+    {
+        var staffs = await staffService.GetActiveStaffAsync();
+        ViewBag.StaffId = new SelectList(staffs, "Id", "FullName");
     }
 }
 

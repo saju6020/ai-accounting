@@ -3,6 +3,78 @@
   "WorkspaceRootPath": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\services\\billservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:services\\billservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\models\\challan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:models\\challan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\migrations\\20251223110923_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:migrations\\20251223110923_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\models\\staff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:models\\staff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\models\\journalentry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:models\\journalentry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\models\\purchase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:models\\purchase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\controllers\\expensescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:controllers\\expensescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\views\\expenses\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:views\\expenses\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\services\\accounting\\accountingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:services\\accounting\\accountingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\services\\journalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:services\\journalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\controllers\\accountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:controllers\\accountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\repositories\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:repositories\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\controllers\\purchasescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:controllers\\purchasescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -11,36 +83,12 @@
       "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\models\\purchase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:models\\purchase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\migrations\\20251211092431_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:migrations\\20251211092431_initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\services\\journalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:services\\journalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\controllers\\invoicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -63,10 +111,6 @@
       "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:views\\products\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\services\\accounting\\accountingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:services\\accounting\\accountingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\controllers\\billscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:controllers\\billscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -85,14 +129,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\services\\ibillservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:services\\ibillservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\services\\billservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:services\\billservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|c:\\brac-repo\\test-ai-application\\workshopaccounting\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{50F4A3F2-618E-9CE6-01EC-B3919ABE4E4B}|WorkshopAccounting.csproj|solutionrelative:repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -102,7 +138,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 12,
           "Children": [
             {
               "$type": "Bookmark",
@@ -118,122 +154,95 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "PurchasesController.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\PurchasesController.cs",
-              "RelativeDocumentMoniker": "Controllers\\PurchasesController.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\PurchasesController.cs",
-              "RelativeToolTip": "Controllers\\PurchasesController.cs",
-              "ViewState": "AgIAAHUAAAAAAAAAAADwv4QAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-11T12:48:09.635Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Product.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Product.cs",
-              "RelativeDocumentMoniker": "Models\\Product.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Product.cs",
-              "RelativeToolTip": "Models\\Product.cs",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAhwCQAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-11T11:08:27.776Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Purchase.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Purchase.cs",
-              "RelativeDocumentMoniker": "Models\\Purchase.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Purchase.cs",
-              "RelativeToolTip": "Models\\Purchase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-11T11:08:17.889Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ProductsController.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\ProductsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ProductsController.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\ProductsController.cs",
-              "RelativeToolTip": "Controllers\\ProductsController.cs",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-11T11:07:36.295Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 4,
               "Title": "ApplicationDbContextModelSnapshot.cs",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Migrations\\ApplicationDbContextModelSnapshot.cs",
               "RelativeDocumentMoniker": "Migrations\\ApplicationDbContextModelSnapshot.cs",
               "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Migrations\\ApplicationDbContextModelSnapshot.cs",
               "RelativeToolTip": "Migrations\\ApplicationDbContextModelSnapshot.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAYwDkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAYwGsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-11T09:55:55.989Z",
+              "WhenOpened": "2025-12-23T11:09:53.092Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "20251211092431_initial.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Migrations\\20251211092431_initial.cs",
-              "RelativeDocumentMoniker": "Migrations\\20251211092431_initial.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Migrations\\20251211092431_initial.cs",
-              "RelativeToolTip": "Migrations\\20251211092431_initial.cs",
-              "ViewState": "AgIAAAQDAAAAAAAAAAAYwBAAAAAcAAAAAAAAAA==",
+              "Title": "20251223110923_Initial.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Migrations\\20251223110923_Initial.cs",
+              "RelativeDocumentMoniker": "Migrations\\20251223110923_Initial.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Migrations\\20251223110923_Initial.cs",
+              "RelativeToolTip": "Migrations\\20251223110923_Initial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-11T09:24:31.849Z",
+              "WhenOpened": "2025-12-23T11:09:23.567Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "InvoicesController.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\InvoicesController.cs",
-              "RelativeDocumentMoniker": "Controllers\\InvoicesController.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\InvoicesController.cs",
-              "RelativeToolTip": "Controllers\\InvoicesController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA6AAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "Data\\DbInitializer.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "Data\\DbInitializer.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAAC8AAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-08T09:44:53.102Z",
+              "WhenOpened": "2025-12-23T10:58:29.645Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Products\\Create.cshtml",
-              "RelativeDocumentMoniker": "Views\\Products\\Create.cshtml",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Products\\Create.cshtml",
-              "RelativeToolTip": "Views\\Products\\Create.cshtml",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T09:14:46.92Z"
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAAGsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T13:23:35.07Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Challans\\Create.cshtml",
-              "RelativeDocumentMoniker": "Views\\Challans\\Create.cshtml",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Challans\\Create.cshtml",
-              "RelativeToolTip": "Views\\Challans\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T09:04:38.232Z"
+              "DocumentIndex": 12,
+              "Title": "AccountingService.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\Accounting\\AccountingService.cs",
+              "RelativeDocumentMoniker": "Services\\Accounting\\AccountingService.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\Accounting\\AccountingService.cs",
+              "RelativeToolTip": "Services\\Accounting\\AccountingService.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAF4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T08:21:56.775Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 9,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAYwB4AAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T12:58:09.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Purchase.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Purchase.cs",
+              "RelativeDocumentMoniker": "Models\\Purchase.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Purchase.cs",
+              "RelativeToolTip": "Models\\Purchase.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T11:08:17.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
               "Title": "ChallanService.cs",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\ChallanService.cs",
               "RelativeDocumentMoniker": "Services\\ChallanService.cs",
@@ -246,32 +255,214 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "AccountingService.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\Accounting\\AccountingService.cs",
-              "RelativeDocumentMoniker": "Services\\Accounting\\AccountingService.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\Accounting\\AccountingService.cs",
-              "RelativeToolTip": "Services\\Accounting\\AccountingService.cs",
-              "ViewState": "AgIAAIEAAAAAAAAAAAAQwJIAAAA1AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-08T08:21:56.775Z"
+              "DocumentIndex": 25,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Challans\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Challans\\Create.cshtml",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Challans\\Create.cshtml",
+              "RelativeToolTip": "Views\\Challans\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T09:04:38.232Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAEkAAAAAAAAAAAAAAHgAAAAuAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "BillService.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\BillService.cs",
+              "RelativeDocumentMoniker": "Services\\BillService.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\BillService.cs",
+              "RelativeToolTip": "Services\\BillService.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAhwFwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-04T13:23:35.07Z",
+              "WhenOpened": "2025-12-04T11:22:27.58Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Challan.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Challan.cs",
+              "RelativeDocumentMoniker": "Models\\Challan.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Challan.cs",
+              "RelativeToolTip": "Models\\Challan.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAmwEUAAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T11:23:56.743Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ExpensesController.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\ExpensesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ExpensesController.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\ExpensesController.cs",
+              "RelativeToolTip": "Controllers\\ExpensesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T11:15:02.095Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Expenses\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Expenses\\Create.cshtml",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Expenses\\Create.cshtml",
+              "RelativeToolTip": "Views\\Expenses\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-22T11:17:13.419Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 6,
+              "Title": "Staff.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Staff.cs",
+              "RelativeDocumentMoniker": "Models\\Staff.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Staff.cs",
+              "RelativeToolTip": "Models\\Staff.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAA7wDAAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T10:12:42.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "JournalEntry.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\JournalEntry.cs",
+              "RelativeDocumentMoniker": "Models\\JournalEntry.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\JournalEntry.cs",
+              "RelativeToolTip": "Models\\JournalEntry.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T10:12:48.424Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Products\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Products\\Create.cshtml",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Views\\Products\\Create.cshtml",
+              "RelativeToolTip": "Views\\Products\\Create.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T09:14:46.92Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "InvoicesController.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\InvoicesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\InvoicesController.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\InvoicesController.cs",
+              "RelativeToolTip": "Controllers\\InvoicesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T09:44:53.102Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "JournalService.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\JournalService.cs",
+              "RelativeDocumentMoniker": "Services\\JournalService.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\JournalService.cs",
+              "RelativeToolTip": "Services\\JournalService.cs",
+              "ViewState": "AgIAAGsBAAAAAAAAAAAAAH8BAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T11:41:19.826Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "PurchasesController.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\PurchasesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PurchasesController.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\PurchasesController.cs",
+              "RelativeToolTip": "Controllers\\PurchasesController.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAuwH8AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T12:48:09.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IGenericRepository.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Repositories\\IGenericRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\IGenericRepository.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Repositories\\IGenericRepository.cs",
+              "RelativeToolTip": "Repositories\\IGenericRepository.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T06:53:32.652Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AccountsController.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\AccountsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountsController.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\AccountsController.cs",
+              "RelativeToolTip": "Controllers\\AccountsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T06:56:01.422Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "StaffController.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\StaffController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StaffController.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\StaffController.cs",
+              "RelativeToolTip": "Controllers\\StaffController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T08:34:25.107Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Repositories\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\GenericRepository.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Repositories\\GenericRepository.cs",
+              "RelativeToolTip": "Repositories\\GenericRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T11:22:07.45Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProductsController.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T11:07:36.295Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Product.cs",
+              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "Models\\Product.cs",
+              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\Product.cs",
+              "RelativeToolTip": "Models\\Product.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAhwCQAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T11:08:27.776Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
@@ -279,37 +470,11 @@
               "RelativeToolTip": "appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-12-04T12:58:47.486Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-04T12:58:47.486Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "JournalService.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\JournalService.cs",
-              "RelativeDocumentMoniker": "Services\\JournalService.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\JournalService.cs",
-              "RelativeToolTip": "Services\\JournalService.cs",
-              "ViewState": "AgIAAG0BAAAAAAAAAAAAwH8BAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-09T11:41:19.826Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAM0AAAAAAAAAAAAIwBcAAABBAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-04T12:58:09.008Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 24,
               "Title": "ChallansController.cs",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\ChallansController.cs",
               "RelativeDocumentMoniker": "Controllers\\ChallansController.cs",
@@ -322,7 +487,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 28,
               "Title": "Error.cshtml.cs",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Pages\\Error.cshtml.cs",
               "RelativeDocumentMoniker": "Pages\\Error.cshtml.cs",
@@ -334,7 +499,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 29,
               "Title": "WorkshopAccounting.csproj",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\WorkshopAccounting.csproj",
               "RelativeDocumentMoniker": "WorkshopAccounting.csproj",
@@ -346,7 +511,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 30,
               "Title": "ErrorViewModel.cs",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Models\\ErrorViewModel.cs",
               "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
@@ -358,7 +523,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 31,
               "Title": "IBillService.cs",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\IBillService.cs",
               "RelativeDocumentMoniker": "Services\\IBillService.cs",
@@ -370,31 +535,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "BillService.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\BillService.cs",
-              "RelativeDocumentMoniker": "Services\\BillService.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Services\\BillService.cs",
-              "RelativeToolTip": "Services\\BillService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-04T11:22:27.58Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "GenericRepository.cs",
-              "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Repositories\\GenericRepository.cs",
-              "RelativeDocumentMoniker": "Repositories\\GenericRepository.cs",
-              "ToolTip": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Repositories\\GenericRepository.cs",
-              "RelativeToolTip": "Repositories\\GenericRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-04T11:22:07.45Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 27,
               "Title": "BillsController.cs",
               "DocumentMoniker": "C:\\brac-repo\\test-ai-application\\WorkshopAccounting\\Controllers\\BillsController.cs",
               "RelativeDocumentMoniker": "Controllers\\BillsController.cs",

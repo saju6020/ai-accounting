@@ -11,7 +11,8 @@ public class ChallansController(
     IChallanService challanService,
     IProductService productService,
     IInvoiceService invoiceService,
-    IBillService billService) : Controller
+    IBillService billService,
+    IPdfService pdfService) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -99,6 +100,15 @@ public class ChallansController(
         if (challan == null) return NotFound();
 
         return View(challan);
+    }
+
+    public async Task<IActionResult> PrintPdf(int id)
+    {
+        var challan = await challanService.GetWithItemsAndInvoicesAsync(id);
+        if (challan == null) return NotFound();
+
+        var pdfBytes = await pdfService.GenerateChallanPdfAsync(challan);
+        return File(pdfBytes, "application/pdf", $"Challan-{challan.ChallanNumber}.pdf");
     }
 
     public async Task<IActionResult> Edit(int id)

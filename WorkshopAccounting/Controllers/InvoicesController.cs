@@ -9,7 +9,8 @@ namespace WorkshopAccounting.Controllers;
 public class InvoicesController(
     IInvoiceService invoiceService,
     IProductService productService,
-    IChallanService challanService) : Controller
+    IChallanService challanService,
+    IPdfService pdfService) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -112,6 +113,14 @@ public class InvoicesController(
             ModelState.AddModelError(string.Empty, "At least one item is required.");
         }
 
+        // Validate unit prices
+        var itemsWithoutUnitPrice = items.Where(i => i.UnitPrice <= 0).ToList();
+        if (itemsWithoutUnitPrice.Any())
+        {
+            var productNames = string.Join(", ", itemsWithoutUnitPrice.Select(i => i.ProductName));
+            ModelState.AddModelError(string.Empty, $"Unit price must be greater than 0 for all items. Missing unit price for: {productNames}");
+        }
+
         // Re-validate after fixing items
         ModelState.Clear();
         TryValidateModel(invoice);
@@ -157,6 +166,15 @@ public class InvoicesController(
         if (invoice == null) return NotFound();
 
         return View(invoice);
+    }
+
+    public async Task<IActionResult> PrintPdf(int id)
+    {
+        var invoice = await invoiceService.GetWithItemsAndPaymentsAsync(id);
+        if (invoice == null) return NotFound();
+
+        var pdfBytes = await pdfService.GenerateInvoicePdfAsync(invoice);
+        return File(pdfBytes, "application/pdf", $"Invoice-{invoice.InvoiceNumber}.pdf");
     }
 
     public async Task<IActionResult> Edit(int id)
@@ -206,6 +224,17 @@ public class InvoicesController(
             }
 
             items = items.Where(i => i.ProductId > 0 && !string.IsNullOrEmpty(i.ProductName)).ToList();
+        }
+
+        // Validate unit prices
+        if (items != null && items.Any())
+        {
+            var itemsWithoutUnitPrice = items.Where(i => i.UnitPrice <= 0).ToList();
+            if (itemsWithoutUnitPrice.Any())
+            {
+                var productNames = string.Join(", ", itemsWithoutUnitPrice.Select(i => i.ProductName));
+                ModelState.AddModelError(string.Empty, $"Unit price must be greater than 0 for all items. Missing unit price for: {productNames}");
+            }
         }
 
         if (!ModelState.IsValid || items == null || !items.Any())

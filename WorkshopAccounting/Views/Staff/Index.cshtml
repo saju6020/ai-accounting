@@ -1,0 +1,60 @@
+@model IEnumerable<WorkshopAccounting.Models.Staff>
+@{
+    ViewData["Title"] = "Staff";
+}
+
+<h1>Staff</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Add New Staff</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>No staff found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Designation</th>
+                <th>Joining Date</th>
+                <th>Salary</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var staff in Model)
+            {
+                <tr>
+                    <td>@staff.FullName</td>
+                    <td>@staff.Email</td>
+                    <td>@staff.Phone</td>
+                    <td>@staff.Designation</td>
+                    <td>@(staff.JoiningDate?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                    <td>@(staff.Salary?.ToString("N2") ?? "N/A") BDT</td>
+                    <td>
+                        @if (staff.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@staff.Id" class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="Edit" asp-route-id="@staff.Id" class="btn btn-sm btn-warning">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

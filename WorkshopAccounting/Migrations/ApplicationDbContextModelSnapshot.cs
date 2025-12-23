@@ -185,128 +185,6 @@ namespace WorkshopAccounting.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Accounts");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Code = "1001",
-                            IsActive = true,
-                            Name = "Cash",
-                            Type = 1001
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Code = "1002",
-                            IsActive = true,
-                            Name = "Bank",
-                            Type = 1002
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Code = "1003",
-                            IsActive = true,
-                            Name = "Accounts Receivable",
-                            Type = 1003
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Code = "1004",
-                            IsActive = true,
-                            Name = "Inventory",
-                            Type = 1004
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Code = "2001",
-                            IsActive = true,
-                            Name = "Accounts Payable",
-                            Type = 2001
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Code = "3001",
-                            IsActive = true,
-                            Name = "Capital",
-                            Type = 3001
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Code = "3002",
-                            IsActive = true,
-                            Name = "Retained Earnings",
-                            Type = 3002
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Code = "4001",
-                            IsActive = true,
-                            Name = "Sales Revenue Income",
-                            Type = 4001
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Code = "4002",
-                            IsActive = true,
-                            Name = "Other Income",
-                            Type = 4002
-                        },
-                        new
-                        {
-                            Id = 10,
-                            Code = "5001",
-                            IsActive = true,
-                            Name = "Cost of Goods Sold Expense",
-                            Type = 5001
-                        },
-                        new
-                        {
-                            Id = 11,
-                            Code = "5002",
-                            IsActive = true,
-                            Name = "Operating Expense",
-                            Type = 5002
-                        },
-                        new
-                        {
-                            Id = 12,
-                            Code = "5003",
-                            IsActive = true,
-                            Name = "Salary Expense",
-                            Type = 5003
-                        },
-                        new
-                        {
-                            Id = 13,
-                            Code = "5004",
-                            IsActive = true,
-                            Name = "Rent Expense",
-                            Type = 5004
-                        },
-                        new
-                        {
-                            Id = 14,
-                            Code = "5005",
-                            IsActive = true,
-                            Name = "Transport Expense",
-                            Type = 5005
-                        },
-                        new
-                        {
-                            Id = 15,
-                            Code = "5006",
-                            IsActive = true,
-                            Name = "Other Expense",
-                            Type = 5006
-                        });
                 });
 
             modelBuilder.Entity("WorkshopAccounting.Models.ApplicationUser", b =>
@@ -654,9 +532,14 @@ namespace WorkshopAccounting.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)");
 
+                    b.Property<int?>("StaffId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ExpenseCategoryId");
+
+                    b.HasIndex("StaffId");
 
                     b.ToTable("Expenses");
                 });
@@ -677,38 +560,6 @@ namespace WorkshopAccounting.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ExpenseCategories");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "Godown Rent"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Staff Salary"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Transport"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "Labour"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Name = "Food"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Name = "Miscellaneous"
-                        });
                 });
 
             modelBuilder.Entity("WorkshopAccounting.Models.InventoryTransaction", b =>
@@ -943,6 +794,76 @@ namespace WorkshopAccounting.Migrations
                     b.ToTable("JournalEntryLines");
                 });
 
+            modelBuilder.Entity("WorkshopAccounting.Models.LeaveAllocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<int>("StaffId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("TotalDays")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StaffId");
+
+                    b.ToTable("LeaveAllocations");
+                });
+
+            modelBuilder.Entity("WorkshopAccounting.Models.LeaveEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Days")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("LeaveAllocationId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<int>("StaffId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LeaveAllocationId");
+
+                    b.HasIndex("StaffId");
+
+                    b.ToTable("LeaveEntries");
+                });
+
             modelBuilder.Entity("WorkshopAccounting.Models.Payment", b =>
                 {
                     b.Property<int>("Id")
@@ -991,9 +912,6 @@ namespace WorkshopAccounting.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<decimal>("BuyPrice")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<string>("CompatibleWith")
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)");
@@ -1001,6 +919,12 @@ namespace WorkshopAccounting.Migrations
                     b.Property<string>("Details")
                         .HasMaxLength(512)
                         .HasColumnType("character varying(512)");
+
+                    b.Property<DateTime?>("LastPurchaseDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("LastPurchasePrice")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -1010,22 +934,18 @@ namespace WorkshopAccounting.Migrations
                     b.Property<int>("ProductCategoryId")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime?>("PurchaseDate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("PurchaseSource")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
-
-                    b.Property<decimal>("RepairPrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("SellPrice")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<string>("SerialNumber")
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
+
+                    b.Property<decimal>("StandardBuyPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("StandardRepairCost")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("StandardSellPrice")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("StockQuantity")
                         .HasColumnType("integer");
@@ -1057,26 +977,6 @@ namespace WorkshopAccounting.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProductCategories");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Description = "Machines and equipment",
-                            Name = "Machine"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Description = "Spare parts and components",
-                            Name = "Spare Parts"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Description = "Other products",
-                            Name = "Other"
-                        });
                 });
 
             modelBuilder.Entity("WorkshopAccounting.Models.ProductTransaction", b =>
@@ -1124,6 +1024,107 @@ namespace WorkshopAccounting.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductTransactions");
+                });
+
+            modelBuilder.Entity("WorkshopAccounting.Models.Purchase", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<decimal>("OtherCosts")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("PurchaseDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PurchaseNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("RepairCost")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Purchases");
+                });
+
+            modelBuilder.Entity("WorkshopAccounting.Models.Staff", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Designation")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("JoiningDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<decimal?>("Salary")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Staffs");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1182,7 +1183,7 @@ namespace WorkshopAccounting.Migrations
                     b.HasOne("WorkshopAccounting.Models.Invoice", "Invoice")
                         .WithMany("Bills")
                         .HasForeignKey("InvoiceId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Invoice");
@@ -1198,13 +1199,11 @@ namespace WorkshopAccounting.Migrations
 
                     b.HasOne("WorkshopAccounting.Models.Expense", "Expense")
                         .WithMany()
-                        .HasForeignKey("ExpenseId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("ExpenseId");
 
                     b.HasOne("WorkshopAccounting.Models.Product", "Product")
                         .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("ProductId");
 
                     b.Navigation("Bill");
 
@@ -1224,7 +1223,7 @@ namespace WorkshopAccounting.Migrations
                     b.HasOne("WorkshopAccounting.Models.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Challan");
@@ -1240,7 +1239,13 @@ namespace WorkshopAccounting.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("WorkshopAccounting.Models.Staff", "Staff")
+                        .WithMany("Expenses")
+                        .HasForeignKey("StaffId");
+
                     b.Navigation("Category");
+
+                    b.Navigation("Staff");
                 });
 
             modelBuilder.Entity("WorkshopAccounting.Models.InventoryTransaction", b =>
@@ -1276,8 +1281,7 @@ namespace WorkshopAccounting.Migrations
                 {
                     b.HasOne("WorkshopAccounting.Models.Challan", "Challan")
                         .WithMany("Invoices")
-                        .HasForeignKey("ChallanId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .HasForeignKey("ChallanId");
 
                     b.Navigation("Challan");
                 });
@@ -1293,7 +1297,7 @@ namespace WorkshopAccounting.Migrations
                     b.HasOne("WorkshopAccounting.Models.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Invoice");
@@ -1306,7 +1310,7 @@ namespace WorkshopAccounting.Migrations
                     b.HasOne("WorkshopAccounting.Models.Account", "Account")
                         .WithMany("JournalEntryLines")
                         .HasForeignKey("AccountId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("WorkshopAccounting.Models.JournalEntry", "JournalEntry")
@@ -1320,17 +1324,45 @@ namespace WorkshopAccounting.Migrations
                     b.Navigation("JournalEntry");
                 });
 
+            modelBuilder.Entity("WorkshopAccounting.Models.LeaveAllocation", b =>
+                {
+                    b.HasOne("WorkshopAccounting.Models.Staff", "Staff")
+                        .WithMany("LeaveAllocations")
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Staff");
+                });
+
+            modelBuilder.Entity("WorkshopAccounting.Models.LeaveEntry", b =>
+                {
+                    b.HasOne("WorkshopAccounting.Models.LeaveAllocation", "LeaveAllocation")
+                        .WithMany("Entries")
+                        .HasForeignKey("LeaveAllocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WorkshopAccounting.Models.Staff", "Staff")
+                        .WithMany("LeaveEntries")
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LeaveAllocation");
+
+                    b.Navigation("Staff");
+                });
+
             modelBuilder.Entity("WorkshopAccounting.Models.Payment", b =>
                 {
                     b.HasOne("WorkshopAccounting.Models.Bill", "Bill")
                         .WithMany("Payments")
-                        .HasForeignKey("BillId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("BillId");
 
                     b.HasOne("WorkshopAccounting.Models.Invoice", "Invoice")
                         .WithMany("Payments")
-                        .HasForeignKey("InvoiceId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("InvoiceId");
 
                     b.Navigation("Bill");
 
@@ -1342,7 +1374,7 @@ namespace WorkshopAccounting.Migrations
                     b.HasOne("WorkshopAccounting.Models.ProductCategory", "Category")
                         .WithMany("Products")
                         .HasForeignKey("ProductCategoryId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Category");
@@ -1352,6 +1384,17 @@ namespace WorkshopAccounting.Migrations
                 {
                     b.HasOne("WorkshopAccounting.Models.Product", "Product")
                         .WithMany("Transactions")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("WorkshopAccounting.Models.Purchase", b =>
+                {
+                    b.HasOne("WorkshopAccounting.Models.Product", "Product")
+                        .WithMany("Purchases")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1397,14 +1440,30 @@ namespace WorkshopAccounting.Migrations
                     b.Navigation("Lines");
                 });
 
+            modelBuilder.Entity("WorkshopAccounting.Models.LeaveAllocation", b =>
+                {
+                    b.Navigation("Entries");
+                });
+
             modelBuilder.Entity("WorkshopAccounting.Models.Product", b =>
                 {
+                    b.Navigation("Purchases");
+
                     b.Navigation("Transactions");
                 });
 
             modelBuilder.Entity("WorkshopAccounting.Models.ProductCategory", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("WorkshopAccounting.Models.Staff", b =>
+                {
+                    b.Navigation("Expenses");
+
+                    b.Navigation("LeaveAllocations");
+
+                    b.Navigation("LeaveEntries");
                 });
 #pragma warning restore 612, 618
         }

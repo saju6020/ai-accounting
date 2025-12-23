@@ -1,0 +1,65 @@
+@model IEnumerable<WorkshopAccounting.Models.LeaveAllocation>
+@{
+    ViewData["Title"] = "Leave Details";
+    var staffName = ViewBag.StaffName as string ?? "Staff";
+    var year = (int)(ViewBag.Year ?? DateTime.UtcNow.Year);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4>@staffName</h4>
+        <div class="text-muted">Year: @year</div>
+    </div>
+    <a asp-action="Index" asp-route-year="@year" class="btn btn-secondary">Back</a>
+</div>
+
+@foreach (var allocation in Model)
+{
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-1">Allocation: @((int)allocation.TotalDays) days</h6>
+                    <div class="text-muted">Remaining: @((int)allocation.RemainingDays) days</div>
+                </div>
+                @if (User.IsInRole("Admin") || User.IsInRole("CompanyManager"))
+                {
+                    <a asp-action="Record" asp-route-id="@allocation.Id" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-calendar-plus"></i> Record Leave
+                    </a>
+                }
+            </div>
+            <div class="table-responsive mt-3">
+                <table class="table table-sm table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date Range</th>
+                            <th class="text-end">Days</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (allocation.Entries.Any())
+                        {
+                            foreach (var entry in allocation.Entries.OrderByDescending(e => e.StartDate))
+                            {
+                                <tr>
+                                    <td>@entry.StartDate.ToString("dd MMM yyyy") - @entry.EndDate.ToString("dd MMM yyyy")</td>
+                                    <td class="text-end">@((int)entry.Days)</td>
+                                    <td>@entry.Reason</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">No leave recorded.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+

@@ -24,7 +24,7 @@ public class InvoiceItem
     public int Quantity { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]
-    [Range(0, double.MaxValue)]
+    [Range(0.01, double.MaxValue, ErrorMessage = "Unit price must be greater than 0.")]
     public decimal UnitPrice { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]

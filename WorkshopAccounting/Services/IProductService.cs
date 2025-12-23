@@ -11,6 +11,10 @@ public interface IProductService
     Task AddAsync(Product product);
     Task UpdateAsync(Product product);
     Task<List<ProductCategory>> GetCategoriesAsync();
+    Task<ProductCategory?> GetCategoryByIdAsync(int id);
+    Task AddCategoryAsync(ProductCategory category);
+    Task UpdateCategoryAsync(ProductCategory category);
+    Task<bool> DeleteCategoryAsync(int id);
     Task<List<Product>> GetByCategoryAsync(int categoryId);
 }
 

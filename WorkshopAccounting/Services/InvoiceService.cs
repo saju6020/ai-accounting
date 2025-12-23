@@ -63,91 +63,108 @@ public class InvoiceService(
     public async Task<(bool Success, Invoice? Invoice, string? ErrorMessage)> CreateInvoiceFromChallanAsync(
         int challanId, Invoice invoice, List<InvoiceItem> items)
     {
-        using var transaction = await context.Database.BeginTransactionAsync();
-        try
+        var strategy = context.Database.CreateExecutionStrategy();
+        return await strategy.ExecuteAsync<(bool Success, Invoice? Invoice, string? ErrorMessage)>(async () =>
         {
-            logger.LogInformation("Creating invoice from challan {ChallanId}", challanId);
-            
-            // Validate challan exists
-        var challan = await challanRepository.GetByIdAsync(challanId, c => c.Items, c => c.Invoices);
-        if (challan == null)
-        {
-            return (false, null, "Challan not found.");
-        }
-
-        if (challan.Items == null || !challan.Items.Any())
-        {
-            return (false, null, "Challan must have items before creating invoice.");
-        }
-
-        // Validate items match challan items (quantity should match or be less)
-        var challanItems = challan.Items.ToList();
-        foreach (var invoiceItem in items)
-        {
-            var challanItem = challanItems.FirstOrDefault(ci => ci.ProductId == invoiceItem.ProductId);
-            if (challanItem == null)
+            using var transaction = await context.Database.BeginTransactionAsync();
+            try
             {
-                return (false, null, $"Product {invoiceItem.ProductName} not found in challan.");
-            }
-
-            if (invoiceItem.Quantity > challanItem.Quantity)
-            {
-                return (false, null, $"Invoice quantity ({invoiceItem.Quantity}) cannot exceed challan quantity ({challanItem.Quantity}) for {invoiceItem.ProductName}.");
-            }
-        }
-
-        // Set challan reference
-        invoice.ChallanId = challanId;
-        
-        // Copy customer details from challan
-        invoice.CustomerName = challan.CustomerName;
-        invoice.CustomerAddress = challan.CustomerAddress;
-        invoice.CustomerPhone = challan.CustomerPhone;
-        invoice.CustomerEmail = challan.CustomerEmail;
-
-        // Clear any items that might have been bound to invoice.Items to avoid duplicates
-        invoice.Items.Clear();
-
-        // Calculate totals
-        invoice.SubTotal = items.Sum(i => i.TotalPrice);
-        invoice.TotalAmount = invoice.SubTotal + invoice.Tax - invoice.Discount;
-        invoice.Status = InvoiceStatus.Pending;
-
-            invoiceRepository.Add(invoice);
-            await invoiceRepository.SaveChangesAsync();
-
-            // Add items (batch operation)
-            var validItems = items
-                .Where(i => i.Id == 0)
-                .Select(i => 
+                logger.LogInformation("Creating invoice from challan {ChallanId}", challanId);
+                
+                // Validate challan exists
+                var challan = await challanRepository.GetByIdAsync(challanId, c => c.Items, c => c.Invoices);
+                if (challan == null)
                 {
-                    i.InvoiceId = invoice.Id;
-                    return i;
-                })
-                .ToList();
+                    return (false, null, "Challan not found.");
+                }
 
-            invoiceItemRepository.AddRange(validItems);
-            await invoiceRepository.SaveChangesAsync();
-            
-            // Create journal entry for invoice
-            var journalResult = await journalService.CreateInvoiceEntryAsync(invoice);
-            if (!journalResult.Success)
+                if (challan.Items == null || !challan.Items.Any())
+                {
+                    return (false, null, "Challan must have items before creating invoice.");
+                }
+
+                // Validate unit prices
+                if (items == null || !items.Any())
+                {
+                    return (false, null, "At least one item is required.");
+                }
+
+                var itemsWithoutUnitPrice = items.Where(i => i.UnitPrice <= 0).ToList();
+                if (itemsWithoutUnitPrice.Any())
+                {
+                    var productNames = string.Join(", ", itemsWithoutUnitPrice.Select(i => i.ProductName));
+                    return (false, null, $"Unit price must be greater than 0 for all items. Missing unit price for: {productNames}");
+                }
+
+                // Validate items match challan items (quantity should match or be less)
+                var challanItems = challan.Items.ToList();
+                foreach (var invoiceItem in items)
+                {
+                    var challanItem = challanItems.FirstOrDefault(ci => ci.ProductId == invoiceItem.ProductId);
+                    if (challanItem == null)
+                    {
+                        return (false, null, $"Product {invoiceItem.ProductName} not found in challan.");
+                    }
+
+                    if (invoiceItem.Quantity > challanItem.Quantity)
+                    {
+                        return (false, null, $"Invoice quantity ({invoiceItem.Quantity}) cannot exceed challan quantity ({challanItem.Quantity}) for {invoiceItem.ProductName}.");
+                    }
+                }
+
+                // Set challan reference
+                invoice.ChallanId = challanId;
+                
+                // Copy customer details from challan
+                invoice.CustomerName = challan.CustomerName;
+                invoice.CustomerAddress = challan.CustomerAddress;
+                invoice.CustomerPhone = challan.CustomerPhone;
+                invoice.CustomerEmail = challan.CustomerEmail;
+
+                // Clear any items that might have been bound to invoice.Items to avoid duplicates
+                invoice.Items.Clear();
+
+                // Calculate totals
+                invoice.SubTotal = items.Sum(i => i.TotalPrice);
+                invoice.TotalAmount = invoice.SubTotal + invoice.Tax - invoice.Discount;
+                invoice.Status = InvoiceStatus.Pending;
+
+                invoiceRepository.Add(invoice);
+                await invoiceRepository.SaveChangesAsync();
+
+                // Add items (batch operation)
+                var validItems = items
+                    .Where(i => i.Id == 0)
+                    .Select(i => 
+                    {
+                        i.InvoiceId = invoice.Id;
+                        return i;
+                    })
+                    .ToList();
+
+                invoiceItemRepository.AddRange(validItems);
+                await invoiceRepository.SaveChangesAsync();
+                
+                // Create journal entry for invoice
+                var journalResult = await journalService.CreateInvoiceEntryAsync(invoice);
+                if (!journalResult.Success)
+                {
+                    await transaction.RollbackAsync();
+                    logger.LogError("Failed to create journal entry for invoice {InvoiceNumber}", invoice.InvoiceNumber);
+                    return (false, null, journalResult.ErrorMessage);
+                }
+                
+                await transaction.CommitAsync();
+                logger.LogInformation("Successfully created invoice {InvoiceNumber}", invoice.InvoiceNumber);
+                return (true, invoice, null);
+            }
+            catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                logger.LogError("Failed to create journal entry for invoice {InvoiceNumber}", invoice.InvoiceNumber);
-                return (false, null, journalResult.ErrorMessage);
+                logger.LogError(ex, "Error creating invoice from challan {ChallanId}", challanId);
+                return (false, null, "Failed to create invoice. Please try again.");
             }
-            
-            await transaction.CommitAsync();
-            logger.LogInformation("Successfully created invoice {InvoiceNumber}", invoice.InvoiceNumber);
-            return (true, invoice, null);
-        }
-        catch (Exception ex)
-        {
-            await transaction.RollbackAsync();
-            logger.LogError(ex, "Error creating invoice from challan {ChallanId}", challanId);
-            return (false, null, "Failed to create invoice. Please try again.");
-        }
+        });
     }
 
     /// <summary>
@@ -156,59 +173,71 @@ public class InvoiceService(
     public async Task<(bool Success, Invoice? Invoice, string? ErrorMessage)> CreateInvoiceAsync(
         Invoice invoice, List<InvoiceItem> items)
     {
-        using var transaction = await context.Database.BeginTransactionAsync();
-        try
+        var strategy = context.Database.CreateExecutionStrategy();
+        return await strategy.ExecuteAsync<(bool Success, Invoice? Invoice, string? ErrorMessage)>(async () =>
         {
-            logger.LogInformation("Creating standalone invoice {InvoiceNumber}", invoice.InvoiceNumber);
-            
-            if (items == null || !items.Any())
-        {
-            return (false, null, "At least one item is required.");
-        }
-
-        // Clear any items that might have been bound to invoice.Items to avoid duplicates
-        invoice.Items.Clear();
-
-        // Calculate totals
-        invoice.ChallanId = null; // No challan for standalone invoices
-        invoice.SubTotal = items.Sum(i => i.TotalPrice);
-        invoice.TotalAmount = invoice.SubTotal + invoice.Tax - invoice.Discount;
-        invoice.Status = InvoiceStatus.Pending;
-
-            invoiceRepository.Add(invoice);
-            await invoiceRepository.SaveChangesAsync();
-
-            var validItems = items
-                .Where(i => i.Id == 0)
-                .Select(i => 
+            using var transaction = await context.Database.BeginTransactionAsync();
+            try
+            {
+                logger.LogInformation("Creating standalone invoice {InvoiceNumber}", invoice.InvoiceNumber);
+                
+                if (items == null || !items.Any())
                 {
-                    i.InvoiceId = invoice.Id;
-                    return i;
-                })
-                .ToList();
+                    return (false, null, "At least one item is required.");
+                }
 
-            invoiceItemRepository.AddRange(validItems);
-            await invoiceRepository.SaveChangesAsync();
-            
-            // Create journal entry for invoice
-            var journalResult = await journalService.CreateInvoiceEntryAsync(invoice);
-            if (!journalResult.Success)
+                // Validate unit prices
+                var itemsWithoutUnitPrice = items.Where(i => i.UnitPrice <= 0).ToList();
+                if (itemsWithoutUnitPrice.Any())
+                {
+                    var productNames = string.Join(", ", itemsWithoutUnitPrice.Select(i => i.ProductName));
+                    return (false, null, $"Unit price must be greater than 0 for all items. Missing unit price for: {productNames}");
+                }
+
+                // Clear any items that might have been bound to invoice.Items to avoid duplicates
+                invoice.Items.Clear();
+
+                // Calculate totals
+                invoice.ChallanId = null; // No challan for standalone invoices
+                invoice.SubTotal = items.Sum(i => i.TotalPrice);
+                invoice.TotalAmount = invoice.SubTotal + invoice.Tax - invoice.Discount;
+                invoice.Status = InvoiceStatus.Pending;
+
+                invoiceRepository.Add(invoice);
+                await invoiceRepository.SaveChangesAsync();
+
+                var validItems = items
+                    .Where(i => i.Id == 0)
+                    .Select(i => 
+                    {
+                        i.InvoiceId = invoice.Id;
+                        return i;
+                    })
+                    .ToList();
+
+                invoiceItemRepository.AddRange(validItems);
+                await invoiceRepository.SaveChangesAsync();
+                
+                // Create journal entry for invoice
+                var journalResult = await journalService.CreateInvoiceEntryAsync(invoice);
+                if (!journalResult.Success)
+                {
+                    await transaction.RollbackAsync();
+                    logger.LogError("Failed to create journal entry for invoice {InvoiceNumber}", invoice.InvoiceNumber);
+                    return (false, null, journalResult.ErrorMessage);
+                }
+                
+                await transaction.CommitAsync();
+                logger.LogInformation("Successfully created standalone invoice {InvoiceNumber}", invoice.InvoiceNumber);
+                return (true, invoice, null);
+            }
+            catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                logger.LogError("Failed to create journal entry for invoice {InvoiceNumber}", invoice.InvoiceNumber);
-                return (false, null, journalResult.ErrorMessage);
+                logger.LogError(ex, "Error creating invoice {InvoiceNumber}", invoice.InvoiceNumber);
+                return (false, null, "Failed to create invoice. Please try again.");
             }
-            
-            await transaction.CommitAsync();
-            logger.LogInformation("Successfully created standalone invoice {InvoiceNumber}", invoice.InvoiceNumber);
-            return (true, invoice, null);
-        }
-        catch (Exception ex)
-        {
-            await transaction.RollbackAsync();
-            logger.LogError(ex, "Error creating invoice {InvoiceNumber}", invoice.InvoiceNumber);
-            return (false, null, "Failed to create invoice. Please try again.");
-        }
+        });
     }
 
     public async Task<(bool Success, string? ErrorMessage)> UpdateInvoiceAsync(Invoice invoice, List<InvoiceItem>? items = null)

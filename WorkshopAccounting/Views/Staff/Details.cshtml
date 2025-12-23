@@ -1,0 +1,107 @@
+@model WorkshopAccounting.Models.Staff
+@{
+    ViewData["Title"] = "Staff Details";
+}
+
+<h1>Staff Details</h1>
+
+<div class="mb-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Name:</dt>
+                    <dd class="col-sm-8">@Model.FullName</dd>
+
+                    <dt class="col-sm-4">Email:</dt>
+                    <dd class="col-sm-8">@(Model.Email ?? "N/A")</dd>
+
+                    <dt class="col-sm-4">Phone:</dt>
+                    <dd class="col-sm-8">@(Model.Phone ?? "N/A")</dd>
+
+                    <dt class="col-sm-4">Address:</dt>
+                    <dd class="col-sm-8">@(Model.Address ?? "N/A")</dd>
+
+                    <dt class="col-sm-4">Designation:</dt>
+                    <dd class="col-sm-8">@(Model.Designation ?? "N/A")</dd>
+
+                    <dt class="col-sm-4">Joining Date:</dt>
+                    <dd class="col-sm-8">@(Model.JoiningDate?.ToString("yyyy-MM-dd") ?? "N/A")</dd>
+
+                    <dt class="col-sm-4">Salary:</dt>
+                    <dd class="col-sm-8">@(Model.Salary?.ToString("N2") ?? "N/A") BDT</dd>
+
+                    <dt class="col-sm-4">Status:</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </dd>
+
+                    @if (!string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <dt class="col-sm-4">Notes:</dt>
+                        <dd class="col-sm-8">@Model.Notes</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Salary Transactions</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Expenses.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Category</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var expense in Model.Expenses.OrderByDescending(e => e.Date))
+                                {
+                                    <tr>
+                                        <td>@expense.Date.ToString("yyyy-MM-dd")</td>
+                                        <td>@expense.Amount.ToString("N2") BDT</td>
+                                        <td>@expense.Category?.Name</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-info">
+                                    <th>Total:</th>
+                                    <th colspan="2">@Model.Expenses.Sum(e => e.Amount).ToString("N2") BDT</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No salary transactions found.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

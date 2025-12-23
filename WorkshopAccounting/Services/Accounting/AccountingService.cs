@@ -88,7 +88,7 @@ public class AccountingService(
     // Expense management
     public Task<List<Expense>> GetExpensesAsync() =>
         expenseRepository
-            .Query(e => e.Category)
+            .Query(e => e.Category, e => e.Staff)
             .OrderByDescending(e => e.Date)
             .ThenByDescending(e => e.Id)
             .ToListAsync();

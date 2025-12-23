@@ -134,6 +134,9 @@ public class JournalService(
             }
         };
 
+        // Find the sales revenue line (index 1)
+        var salesRevenueLine = lines.Count > 1 ? lines[1] : null;
+
         // Add tax if applicable
         if (invoice.Tax > 0)
         {
@@ -147,22 +150,25 @@ public class JournalService(
                     DebitAmount = invoice.Tax,
                     CreditAmount = 0
                 });
-                lines[1].CreditAmount = invoice.SubTotal - invoice.Tax; // Adjust sales revenue
+                if (salesRevenueLine != null)
+                {
+                    salesRevenueLine.CreditAmount = invoice.SubTotal - invoice.Tax; // Adjust sales revenue
+                }
             }
         }
 
         // Adjust for discount
-        if (invoice.Discount > 0)
+        if (invoice.Discount > 0 && salesRevenueLine != null)
         {
-            lines[1].CreditAmount -= invoice.Discount;
+            salesRevenueLine.CreditAmount -= invoice.Discount;
         }
 
         // Rebalance: ensure debits = credits
         var totalDebit = lines.Sum(l => l.DebitAmount);
         var totalCredit = lines.Sum(l => l.CreditAmount);
-        if (totalDebit != totalCredit)
+        if (totalDebit != totalCredit && salesRevenueLine != null)
         {
-            lines[1].CreditAmount += (totalDebit - totalCredit);
+            salesRevenueLine.CreditAmount += (totalDebit - totalCredit);
         }
 
         return await CreateManualEntryAsync(entry, lines);

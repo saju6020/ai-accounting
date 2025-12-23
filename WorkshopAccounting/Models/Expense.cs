@@ -19,6 +19,8 @@ public class Expense
     [Required]
     public int ExpenseCategoryId { get; set; }
 
+    public int? StaffId { get; set; }
+
     [MaxLength(128)]
     public string? PaidTo { get; set; }
 
@@ -26,5 +28,6 @@ public class Expense
     public string? Notes { get; set; }
 
     public ExpenseCategory? Category { get; set; }
+    public Staff? Staff { get; set; }
 }
 

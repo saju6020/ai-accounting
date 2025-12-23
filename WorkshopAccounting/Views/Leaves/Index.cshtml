@@ -1,0 +1,69 @@
+@model IEnumerable<WorkshopAccounting.ViewModels.LeaveBalanceViewModel>
+@{
+    ViewData["Title"] = "Leave Balances";
+    var year = (int)(ViewBag.Year ?? DateTime.UtcNow.Year);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Leave Balances (@year)</h4>
+    <div>
+        @if (User.IsInRole("Admin") || User.IsInRole("CompanyManager"))
+        {
+            <a asp-action="Allocate" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Allocate Leave</a>
+        }
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <label for="year" class="col-form-label">Year</label>
+    </div>
+    <div class="col-auto">
+        <input type="number" class="form-control" id="year" name="year" value="@year" min="2000" max="2100" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Apply</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Staff</th>
+                <th class="text-end">Allocated (days)</th>
+                <th class="text-end">Taken (days)</th>
+                <th class="text-end">Remaining (days)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-action="Details" asp-route-staffId="@item.StaffId" asp-route-year="@item.Year">
+                            @item.StaffName
+                        </a>
+                    </td>
+                    <td class="text-end">@((int)item.Allocated)</td>
+                    <td class="text-end">@((int)item.Taken)</td>
+                    <td class="text-end">@((int)item.Remaining)</td>
+                    <td>
+                        @if ((User.IsInRole("Admin") || User.IsInRole("CompanyManager")) && item.AllocationId.HasValue)
+                        {
+                            <a asp-action="Record" asp-route-id="@item.AllocationId.Value" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-calendar-plus"></i> Record
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

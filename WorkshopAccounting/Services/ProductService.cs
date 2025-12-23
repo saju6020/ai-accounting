@@ -33,7 +33,42 @@ public class ProductService(
     }
 
     public Task<List<ProductCategory>> GetCategoriesAsync() =>
-        categoryRepository.Query().OrderBy(c => c.Name).ToListAsync();
+        categoryRepository.Query(c => c.Products).OrderBy(c => c.Name).ToListAsync();
+
+    public Task<ProductCategory?> GetCategoryByIdAsync(int id) =>
+        categoryRepository.GetByIdAsync(id);
+
+    public async Task AddCategoryAsync(ProductCategory category)
+    {
+        categoryRepository.Add(category);
+        await categoryRepository.SaveChangesAsync();
+    }
+
+    public async Task UpdateCategoryAsync(ProductCategory category)
+    {
+        categoryRepository.Update(category);
+        await categoryRepository.SaveChangesAsync();
+    }
+
+    public async Task<bool> DeleteCategoryAsync(int id)
+    {
+        var category = await categoryRepository.GetByIdAsync(id);
+        if (category == null)
+        {
+            return false;
+        }
+
+        // Check if category has products
+        var hasProducts = await productRepository.AnyAsync(p => p.ProductCategoryId == id);
+        if (hasProducts)
+        {
+            return false; // Cannot delete category with products
+        }
+
+        categoryRepository.Remove(category);
+        await categoryRepository.SaveChangesAsync();
+        return true;
+    }
 
     public Task<List<Product>> GetByCategoryAsync(int categoryId) =>
         productRepository

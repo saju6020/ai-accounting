@@ -71,89 +71,93 @@ public class BillService(
     public async Task<(bool Success, Bill? Bill, string? ErrorMessage)> CreateBillFromInvoiceAsync(
         int invoiceId, Bill bill, List<BillItem> items)
     {
-        using var transaction = await context.Database.BeginTransactionAsync();
-        try
+        var strategy = context.Database.CreateExecutionStrategy();
+        return await strategy.ExecuteAsync<(bool Success, Bill? Bill, string? ErrorMessage)>(async () =>
         {
-            logger.LogInformation("Creating bill from invoice {InvoiceId}", invoiceId);
-            
-            // Validate invoice exists
-        var invoice = await invoiceRepository.GetByIdAsync(invoiceId, i => i.Items, i => i.Bills);
-        if (invoice == null)
-        {
-            return (false, null, "Invoice not found.");
-        }
-
-        if (invoice.Status == InvoiceStatus.Cancelled)
-        {
-            return (false, null, "Cannot create bill for cancelled invoice.");
-        }
-
-        // Check if bill already exists for this invoice
-        if (invoice.Bills.Any())
-        {
-            return (false, null, "Bill already exists for this invoice.");
-        }
-
-        // Validate items match invoice items (amount should match)
-        var invoiceItems = invoice.Items.ToList();
-        var invoiceTotal = invoiceItems.Sum(i => i.TotalPrice);
-        var billTotal = items.Sum(i => i.TotalPrice);
-
-        if (Math.Abs(billTotal - invoiceTotal) > 0.01m)
-        {
-            return (false, null, $"Bill total ({billTotal}) must match invoice total ({invoiceTotal}).");
-        }
-
-        // Set invoice reference
-        bill.InvoiceId = invoiceId;
-        bill.Type = BillType.PaymentRequest;
-        
-        // Copy customer details from invoice
-        bill.CustomerName = invoice.CustomerName;
-        bill.CustomerAddress = invoice.CustomerAddress;
-        bill.CustomerPhone = invoice.CustomerPhone;
-        bill.CustomerEmail = invoice.CustomerEmail;
-
-        // Copy totals from invoice
-        bill.SubTotal = invoice.SubTotal;
-        bill.Tax = invoice.Tax;
-        bill.Discount = invoice.Discount;
-        bill.TotalAmount = invoice.TotalAmount;
-        bill.Status = BillStatus.Pending;
-
-        // Clear any items that might have been bound to bill.Items to avoid duplicates
-        bill.Items.Clear();
-
-            billRepository.Add(bill);
-            await billRepository.SaveChangesAsync();
-
-            // Now bill.Id should be set by the database
-            logger.LogInformation("Bill saved with ID: {BillId}", bill.Id);
-
-            // Add items (copy from invoice items, batch operation)
-            // Ensure BillId is set AFTER the bill has been saved
-            var billItems = items.Select(item =>
+            using var transaction = await context.Database.BeginTransactionAsync();
+            try
             {
-                item.BillId = bill.Id;  // Set the foreign key to the saved bill
-                return item;
-            }).ToList();
-            
-            billItemRepository.AddRange(billItems);
-            await billItemRepository.SaveChangesAsync();
-            
-            // Note: Do NOT create journal entry for bills created from invoices
-            // The sale was already recorded when the Invoice was created.
-            
-            await transaction.CommitAsync();
-            logger.LogInformation("Successfully created bill {BillNumber} from invoice {InvoiceId}", bill.BillNumber, invoiceId);
-            return (true, bill, null);
-        }
-        catch (Exception ex)
-        {
-            await transaction.RollbackAsync();
-            logger.LogError(ex, "Error creating bill from invoice {InvoiceId}", invoiceId);
-            return (false, null, "Failed to create bill. Please try again.");
-        }
+                logger.LogInformation("Creating bill from invoice {InvoiceId}", invoiceId);
+                
+                // Validate invoice exists
+                var invoice = await invoiceRepository.GetByIdAsync(invoiceId, i => i.Items, i => i.Bills);
+                if (invoice == null)
+                {
+                    return (false, null, "Invoice not found.");
+                }
+
+                if (invoice.Status == InvoiceStatus.Cancelled)
+                {
+                    return (false, null, "Cannot create bill for cancelled invoice.");
+                }
+
+                // Check if bill already exists for this invoice
+                if (invoice.Bills.Any())
+                {
+                    return (false, null, "Bill already exists for this invoice.");
+                }
+
+                // Validate items match invoice items (amount should match)
+                var invoiceItems = invoice.Items.ToList();
+                var invoiceTotal = invoiceItems.Sum(i => i.TotalPrice);
+                var billTotal = items.Sum(i => i.TotalPrice);
+
+                if (Math.Abs(billTotal - invoiceTotal) > 0.01m)
+                {
+                    return (false, null, $"Bill total ({billTotal}) must match invoice total ({invoiceTotal}).");
+                }
+
+                // Set invoice reference
+                bill.InvoiceId = invoiceId;
+                bill.Type = BillType.PaymentRequest;
+                
+                // Copy customer details from invoice
+                bill.CustomerName = invoice.CustomerName;
+                bill.CustomerAddress = invoice.CustomerAddress;
+                bill.CustomerPhone = invoice.CustomerPhone;
+                bill.CustomerEmail = invoice.CustomerEmail;
+
+                // Copy totals from invoice
+                bill.SubTotal = invoice.SubTotal;
+                bill.Tax = invoice.Tax;
+                bill.Discount = invoice.Discount;
+                bill.TotalAmount = invoice.TotalAmount;
+                bill.Status = BillStatus.Pending;
+
+                // Clear any items that might have been bound to bill.Items to avoid duplicates
+                bill.Items.Clear();
+
+                billRepository.Add(bill);
+                await billRepository.SaveChangesAsync();
+
+                // Now bill.Id should be set by the database
+                logger.LogInformation("Bill saved with ID: {BillId}", bill.Id);
+
+                // Add items (copy from invoice items, batch operation)
+                // Ensure BillId is set AFTER the bill has been saved
+                var billItems = items.Select(item =>
+                {
+                    item.BillId = bill.Id;  // Set the foreign key to the saved bill
+                    return item;
+                }).ToList();
+                
+                billItemRepository.AddRange(billItems);
+                await billItemRepository.SaveChangesAsync();
+                
+                // Note: Do NOT create journal entry for bills created from invoices
+                // The sale was already recorded when the Invoice was created.
+                
+                await transaction.CommitAsync();
+                logger.LogInformation("Successfully created bill {BillNumber} from invoice {InvoiceId}", bill.BillNumber, invoiceId);
+                return (true, bill, null);
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                logger.LogError(ex, "Error creating bill from invoice {InvoiceId}", invoiceId);
+                return (false, null, "Failed to create bill. Please try again.");
+            }
+        });
     }
 
     public async Task<(bool Success, string? ErrorMessage)> UpdateBillAsync(Bill bill, List<BillItem>? items = null)

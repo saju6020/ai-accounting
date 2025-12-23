@@ -3,138 +3,585 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WorkshopAccounting</title>
+    <title>@ViewData["Title"] - Workshop Accounting</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #334155;
+            --sidebar-active: #2563eb;
+            --topbar-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-primary);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 260px;
+            background: linear-gradient(180deg, var(--sidebar-bg) 0%, #0f172a 100%);
+            padding-top: 70px;
+            z-index: 1000;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .sidebar .nav {
+            padding: 0 10px;
+        }
+
+        .sidebar .nav-item {
+            margin-bottom: 4px;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar .nav-link:hover {
+            color: #fff;
+            background-color: var(--sidebar-hover);
+            border-left-color: var(--primary-light);
+            transform: translateX(2px);
+        }
+
+        .sidebar .nav-link.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0.1) 100%);
+            border-left-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .sidebar .nav-link i {
+            width: 22px;
+            margin-right: 12px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .sidebar .collapse {
+            margin-left: 10px;
+            margin-top: 4px;
+        }
+
+        .sidebar .collapse .nav-link,
+        .sidebar .collapse .dropdown-item {
+            padding: 10px 16px;
+            font-size: 13px;
+            padding-left: 50px;
+            color: rgba(255, 255, 255, 0.75) !important;
+            background: none !important;
+            border: none !important;
+            border-left: 3px solid transparent;
+            display: block;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar .collapse .nav-link:hover,
+        .sidebar .collapse .dropdown-item:hover {
+            color: #fff !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            border-left-color: var(--primary-light);
+            transform: translateX(2px);
+        }
+
+        .sidebar .dropdown-divider {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 8px 0;
+        }
+
+        .sidebar .nav-link.dropdown-toggle::after {
+            margin-left: auto;
+            transition: transform 0.2s;
+        }
+
+        .sidebar .nav-link.dropdown-toggle[aria-expanded="true"]::after {
+            transform: rotate(90deg);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 90px 30px 30px 30px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 260px;
+            right: 0;
+            height: 70px;
+            background-color: var(--topbar-bg);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            transition: left 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .topbar.expanded {
+            left: 0;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .sidebar-toggle:hover {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+        }
+
+        /* Sidebar Brand */
+        .sidebar-brand {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            z-index: 1001;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-brand.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-brand a {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-brand i {
+            font-size: 24px;
+        }
+
+        /* Enhanced Card Styles */
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        /* Enhanced Table Styles */
+        .table {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table thead {
+            background-color: #f8fafc;
+        }
+
+        .table thead th {
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            padding: 14px;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Enhanced Button Styles */
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 8px 16px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Enhanced Form Styles */
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Alert Styles */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            padding: 14px 18px;
+        }
+
+        /* Page Headers */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #fff;
+            border-top: 1px solid var(--border-color);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 90px 15px 15px 15px;
+            }
+            .topbar {
+                left: 0;
+                padding: 0 15px;
+            }
+            .sidebar-brand {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div class="wrapper">
-        <!-- Sidebar -->
-        <nav id="sidebar" class="sidebar">
-            <div class="sidebar-header">
-                <h4>WorkshopAccounting</h4>
-            </div>
-            <ul class="list-unstyled components">
-                <li>
-                    <a asp-controller="Dashboard" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
-                        <i class="bi bi-house-door"></i> Dashboard
-                    </a>
-                </li>
-                @if (User.IsInRole("Admin") || User.IsInRole("CompanyManager"))
-                {
-                    <li>
-                        <a asp-controller="Products" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")">
-                            <i class="bi bi-box-seam"></i> Products
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Purchases" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Purchases" ? "active" : "")">
-                            <i class="bi bi-cart-plus"></i> Purchases
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Challans" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Challans" ? "active" : "")">
-                            <i class="bi bi-truck"></i> Challans
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Invoices" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Invoices" ? "active" : "")">
-                            <i class="bi bi-receipt"></i> Invoices
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Bills" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Bills" ? "active" : "")">
-                            <i class="bi bi-file-earmark-text"></i> Bills
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Expenses" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Expenses" ? "active" : "")">
-                            <i class="bi bi-cash-stack"></i> Expenses
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="ExpenseCategories" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "ExpenseCategories" ? "active" : "")">
-                            <i class="bi bi-tags"></i> Expense Categories
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Inventory" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Inventory" ? "active" : "")">
-                            <i class="bi bi-box-arrow-in-down"></i> Inventory
-                        </a>
-                    </li>
-                }
-                @if (User.IsInRole("Admin") || User.IsInRole("Accountant"))
-                {
-                    <li>
-                        <a asp-controller="Journal" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Journal" ? "active" : "")">
-                            <i class="bi bi-journal-text"></i> Journal
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Accounts" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Accounts" ? "active" : "")">
-                            <i class="bi bi-list-check"></i> Chart of Accounts
-                        </a>
-                    </li>
-                }
-                @if (User.IsInRole("Admin"))
-                {
-                    <li>
-                        <a asp-controller="Account" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Account" ? "active" : "")">
-                            <i class="bi bi-people"></i> Users
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Role" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Role" ? "active" : "")">
-                            <i class="bi bi-shield-check"></i> Roles
-                        </a>
-                    </li>
-                }
-            </ul>
-        </nav>
+    <!-- Sidebar Brand -->
+    <div class="sidebar-brand" id="sidebarBrand">
+        <a asp-area="" asp-controller="Home" asp-action="Index">
+            <i class="bi bi-calculator"></i> Workshop Accounting
+        </a>
+    </div>
 
-        <!-- Page Content -->
-        <div id="content" class="content">
-            <!-- Top Header -->
-            <header class="top-header">
-                <div class="header-left">
-                    <span class="breadcrumb">Home > @ViewData["Title"]</span>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#" id="salesDropdown" role="button" data-bs-toggle="collapse" data-bs-target="#salesSubmenu" aria-expanded="false">
+                    <i class="bi bi-cart-check"></i> Sales
+                </a>
+                <div class="collapse" id="salesSubmenu">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Challans" asp-action="Index">Challans</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Invoices" asp-action="Index">Invoices</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Bills" asp-action="Index">Bills</a></li>
+                    </ul>
                 </div>
-                <div class="header-right">
-                    <div class="user-info">
-                        <i class="bi bi-bell"></i>
-                        <div class="dropdown">
-                            <button class="btn btn-link text-decoration-none text-dark dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
-                                <i class="bi bi-person-circle"></i>
-                                <span>@User.Identity?.Name</span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
-                                <li><span class="dropdown-item-text"><small>@string.Join(", ", ((System.Security.Claims.ClaimsIdentity)User.Identity).Claims.Where(c => c.Type == System.Security.Claims.ClaimTypes.Role).Select(c => c.Value))</small></span></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                        <button type="submit" class="dropdown-item">
-                                            <i class="bi bi-box-arrow-right"></i> Logout
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </div>
-                        <span class="date">@DateTime.Now.ToString("dd-MM-yyyy")</span>
-                    </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#" id="purchaseDropdown" role="button" data-bs-toggle="collapse" data-bs-target="#purchaseSubmenu" aria-expanded="false">
+                    <i class="bi bi-cart-plus"></i> Purchases
+                </a>
+                <div class="collapse" id="purchaseSubmenu">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Purchases" asp-action="Index">Purchases</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Products" asp-action="Index">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="ProductCategories" asp-action="Index">Product Categories</a></li>
+                        <li class="nav-item"><hr class="dropdown-divider"></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Inventory" asp-action="Index">Inventory</a></li>
+                    </ul>
                 </div>
-            </header>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#" id="accountingDropdown" role="button" data-bs-toggle="collapse" data-bs-target="#accountingSubmenu" aria-expanded="false">
+                    <i class="bi bi-journal-text"></i> Accounting
+                </a>
+                <div class="collapse" id="accountingSubmenu">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Accounts" asp-action="Index">Chart of Accounts</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Journal" asp-action="Index">Journal Entries</a></li>
+                        <li class="nav-item"><hr class="dropdown-divider"></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Expenses" asp-action="Index">Expenses</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="ExpenseCategories" asp-action="Index">Expense Categories</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#" id="hrDropdown" role="button" data-bs-toggle="collapse" data-bs-target="#hrSubmenu" aria-expanded="false">
+                    <i class="bi bi-people"></i> HR
+                </a>
+                <div class="collapse" id="hrSubmenu">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Staff" asp-action="Index">Staff</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Leaves" asp-action="Index">Leave Management</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="collapse" data-bs-target="#adminSubmenu" aria-expanded="false">
+                    <i class="bi bi-gear"></i> Admin
+                </a>
+                <div class="collapse" id="adminSubmenu">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Role" asp-action="Index">Roles</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Index">Users</a></li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </nav>
 
-            <!-- Main Content -->
-            <main class="main-content">
-                @RenderBody()
-            </main>
+    <!-- Top Bar -->
+    <div class="topbar" id="topbar">
+        <button class="sidebar-toggle" id="sidebarToggle" type="button">
+            <i class="bi bi-list"></i>
+        </button>
+        <div class="d-flex align-items-center">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="me-3">
+                    <i class="bi bi-person-circle"></i> @User.Identity.Name
+                </span>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Login">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+            }
         </div>
     </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-circle"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-circle"></i> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @RenderBody()
+    </div>
+
+    <footer class="border-top footer text-muted mt-5" style="margin-left: 260px; transition: margin-left 0.3s ease;">
+        <div class="container-fluid py-3">
+            &copy; @DateTime.Now.Year - Workshop Accounting System
+        </div>
+    </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Sidebar toggle functionality
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarBrand = document.getElementById('sidebarBrand');
+            const mainContent = document.getElementById('mainContent');
+            const topbar = document.getElementById('topbar');
+            const footer = document.querySelector('footer');
+
+            sidebar.classList.toggle('collapsed');
+            sidebarBrand.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+            topbar.classList.toggle('expanded');
+            
+            if (footer) {
+                if (sidebar.classList.contains('collapsed')) {
+                    footer.style.marginLeft = '0';
+                } else {
+                    footer.style.marginLeft = '260px';
+                }
+            }
+        });
+
+        // Auto-expand active submenu
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentController = '@ViewContext.RouteData.Values["controller"]?.ToString()';
+            const submenus = {
+                'Challans': 'salesSubmenu',
+                'Invoices': 'salesSubmenu',
+                'Bills': 'salesSubmenu',
+                'Purchases': 'purchaseSubmenu',
+                'Products': 'purchaseSubmenu',
+                'ProductCategories': 'purchaseSubmenu',
+                'Inventory': 'purchaseSubmenu',
+                'Accounts': 'accountingSubmenu',
+                'Journal': 'accountingSubmenu',
+                'Expenses': 'accountingSubmenu',
+                'ExpenseCategories': 'accountingSubmenu',
+                'Staff': 'hrSubmenu',
+                'Leaves': 'hrSubmenu',
+                'Role': 'adminSubmenu',
+                'Account': 'adminSubmenu'
+            };
+
+            if (currentController && submenus[currentController]) {
+                const submenu = document.getElementById(submenus[currentController]);
+                if (submenu) {
+                    const bsCollapse = new bootstrap.Collapse(submenu, { toggle: false });
+                    bsCollapse.show();
+                }
+            }
+        });
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

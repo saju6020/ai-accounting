@@ -22,6 +22,7 @@
             <th>Date</th>
             <th>Category</th>
             <th>Amount</th>
+            <th>Staff</th>
             <th>Paid To</th>
             <th>Notes</th>
         </tr>
@@ -33,6 +34,7 @@
                 <td>@expense.Date.ToString("yyyy-MM-dd")</td>
                 <td>@expense.Category?.Name</td>
                 <td>@expense.Amount.ToString("N2") BDT</td>
+                <td>@(expense.Staff?.FullName ?? "-")</td>
                 <td>@expense.PaidTo</td>
                 <td>@expense.Notes</td>
             </tr>

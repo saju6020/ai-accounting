@@ -28,9 +28,29 @@
     </div>
 
     <div class="mb-3">
-        <label asp-for="CustomerName" class="form-label"></label>
+        <label asp-for="CustomerName" class="form-label">Customer Name <span class="text-danger">*</span></label>
         <input asp-for="CustomerName" class="form-control" />
         <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CustomerAddress" class="form-label">Customer Address</label>
+        <textarea asp-for="CustomerAddress" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="CustomerPhone" class="form-label">Customer Phone</label>
+                <input asp-for="CustomerPhone" type="tel" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="CustomerEmail" class="form-label">Customer Email</label>
+                <input asp-for="CustomerEmail" type="email" class="form-control" />
+            </div>
+        </div>
     </div>
 
     <h3>Items from Invoice</h3>
@@ -82,6 +102,61 @@
         }
     </div>
 
+    <hr />
+    <h4>Pricing & Payment Terms</h4>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label asp-for="Tax" class="form-label">Tax Amount</label>
+                <input asp-for="Tax" type="number" step="0.01" min="0" class="form-control" value="0" id="taxInput" />
+                <span asp-validation-for="Tax" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label asp-for="Discount" class="form-label">Discount Amount</label>
+                <input asp-for="Discount" type="number" step="0.01" min="0" class="form-control" value="0" id="discountInput" />
+                <span asp-validation-for="Discount" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label asp-for="DueDate" class="form-label">Due Date</label>
+                <input asp-for="DueDate" type="date" class="form-control" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="PaymentTerms" class="form-label">Payment Terms</label>
+                <input asp-for="PaymentTerms" class="form-control" placeholder="e.g., Net 30, Due on receipt" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label">Subtotal</label>
+                <input type="text" class="form-control" id="subtotalDisplay" readonly value="0.00" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label"><strong>Total Amount</strong></label>
+                <input type="text" class="form-control form-control-lg" id="totalAmountDisplay" readonly value="0.00" style="font-weight: bold;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label">Notes</label>
+        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Additional notes or terms"></textarea>
+    </div>
+
     <button type="submit" class="btn btn-primary">Create Bill</button>
     <a asp-action="Index" class="btn btn-secondary">Cancel</a>
 </form>
@@ -89,6 +164,22 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script>
+        // Calculate totals function
+        function calculateTotals() {
+            let subtotal = 0;
+            document.querySelectorAll('.totalprice-input').forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                subtotal += value;
+            });
+
+            const tax = parseFloat(document.getElementById('taxInput')?.value || 0);
+            const discount = parseFloat(document.getElementById('discountInput')?.value || 0);
+            const total = subtotal + tax - discount;
+
+            document.getElementById('subtotalDisplay').value = subtotal.toFixed(2);
+            document.getElementById('totalAmountDisplay').value = total.toFixed(2);
+        }
+
         // Auto-calculate total price when quantity or unit price changes
         document.addEventListener('input', function (e) {
             if (e.target.classList.contains('quantity-input') || e.target.classList.contains('unitprice-input')) {
@@ -99,8 +190,16 @@
                 const qty = parseFloat(qtyInput.value) || 0;
                 const unit = parseFloat(unitInput.value) || 0;
                 totalInput.value = (qty * unit).toFixed(2);
+                calculateTotals();
+            }
+            
+            if (e.target.id === 'taxInput' || e.target.id === 'discountInput') {
+                calculateTotals();
             }
         });
+
+        // Initial calculation
+        calculateTotals();
     </script>
 }
 

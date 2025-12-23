@@ -9,13 +9,19 @@
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
+        <label asp-for="Name" class="form-label">Category Name <span class="text-danger">*</span></label>
+        <input asp-for="Name" class="form-control" placeholder="e.g., Salary, Rent, Transport, Utilities" />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Add Category</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle"></i> Create Category
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-x-circle"></i> Cancel
+        </a>
+    </div>
 </form>
 
 @section Scripts {

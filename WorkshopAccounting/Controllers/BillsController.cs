@@ -11,7 +11,8 @@ namespace WorkshopAccounting.Controllers;
 public class BillsController(
     IBillService billService,
     IProductService productService,
-    IAccountingService accountingService) : Controller
+    IAccountingService accountingService,
+    IPdfService pdfService) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -112,6 +113,15 @@ public class BillsController(
         if (bill == null) return NotFound();
 
         return View(bill);
+    }
+
+    public async Task<IActionResult> PrintPdf(int id)
+    {
+        var bill = await billService.GetWithItemsAndPaymentsAsync(id);
+        if (bill == null) return NotFound();
+
+        var pdfBytes = await pdfService.GenerateBillPdfAsync(bill);
+        return File(pdfBytes, "application/pdf", $"Bill-{bill.BillNumber}.pdf");
     }
 
     public async Task<IActionResult> Edit(int id)
